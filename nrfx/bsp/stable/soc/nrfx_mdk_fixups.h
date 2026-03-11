@@ -167,6 +167,8 @@
     #define DOMAIN_NET
 
     #define I2S_MCKFREQ_FACTOR 1048576
+
+    #define KMU_KEYSLOTNUM 128
 #endif
 /**************************************************************************************************/
 /* End fixups section for NRF53_SERIES                                                            */
@@ -200,6 +202,8 @@
     #define DPPI_TYPE_NORMAL
 
     #define DOMAIN_MODEM
+
+    #define KMU_KEYSLOTNUM 128
 #endif
 /**************************************************************************************************/
 /* End fixups section for NRF91_SERIES                                                            */
@@ -403,7 +407,7 @@
     #define DMA_BUFFER_UNIFIED_BYTE_ACCESS 1
 
     #if (defined(NRF_APPLICATION) && defined(NRF_TRUSTZONE_NONSECURE)) || \
-        defined(NRF_FLPR) || defined(NRF54LS05B_XXAA)
+        defined(NRF_FLPR) || defined(NRF54LS05A_XXAA) || defined(NRF54LS05B_XXAA)
         #define GPIOTE20_IRQn       GPIOTE20_0_IRQn
         #define GPIOTE20_IRQHandler GPIOTE20_0_IRQHandler
         #define GPIOTE30_IRQn       GPIOTE30_0_IRQn
@@ -452,7 +456,7 @@
     #define TYPES_OWNER
 
     #define GRTC_FORCE_EXTENDED
-    #if defined(NRF_FLPR) || defined(NRF54LS05B_XXAA)
+    #if defined(NRF_FLPR) || defined(NRF54LS05A_XXAA) || defined(NRF54LS05B_XXAA)
         #define GRTC_IRQn       GRTC_0_IRQn
         #define GRTC_IRQHandler GRTC_0_IRQHandler
     #elif defined(NRF_APPLICATION) && defined(NRF_TRUSTZONE_NONSECURE)
@@ -495,10 +499,28 @@
     #define PDM_FREQ_FACTOR       1048576ULL
 
     #define DWT_MISSING
+
+    #define TDM_MCKCONST_FACTOR 1048576
+    #define TDM_CK_DIV_FACTOR   4096
+    #define TDM_MIN_TRANSFER_SIZE 3
+    #define TDM_PSEL_MASK 0x800001FF
+    #define TDM_TX0_CHANNEL_NEEDED
 #endif
 
 /**************************************************************************************************/
 /* End fixups section for NRF54H20_XXAA (LILIUM 1.1)                                              */
+/**************************************************************************************************/
+
+/**************************************************************************************************/
+/* Start fixups section for NRF54L_SERIES                                                         */
+/**************************************************************************************************/
+
+#if defined(NRF54L_SERIES)
+    #define TWIM_HAS_CUSTOM_FREQUENCIES
+#endif
+
+/**************************************************************************************************/
+/* End fixups section for NRF54L_SERIES                                                           */
 /**************************************************************************************************/
 
 /**************************************************************************************************/
@@ -509,6 +531,10 @@
     #define CLOCK_STATIC_IRQ
     #define TRNG_CLK_DIV 0
     #define I2S_MCKFREQ_FACTOR 1048576
+
+    #define KMU_TASKS_REVOKE_POLICY_Rotating 0x01UL
+    #define KMU_TASKS_REVOKE_POLICY_Locked   0x02UL
+    #define KMU_TASKS_REVOKE_POLICY_Revoked  0x03UL
 #endif
 
 /**************************************************************************************************/
@@ -523,6 +549,10 @@
     #define CLOCK_STATIC_IRQ
     #define TRNG_CLK_DIV 0
     #define I2S_MCKFREQ_FACTOR 1048576
+
+    #define KMU_TASKS_REVOKE_POLICY_Rotating 0x01UL
+    #define KMU_TASKS_REVOKE_POLICY_Locked   0x02UL
+    #define KMU_TASKS_REVOKE_POLICY_Revoked  0x03UL
 #endif
 
 /**************************************************************************************************/
@@ -537,10 +567,26 @@
     #define CLOCK_STATIC_IRQ
     #define TRNG_CLK_DIV 0
     #define I2S_MCKFREQ_FACTOR 1048576
+
+    #define KMU_TASKS_REVOKE_POLICY_Rotating 0x01UL
+    #define KMU_TASKS_REVOKE_POLICY_Locked   0x02UL
+    #define KMU_TASKS_REVOKE_POLICY_Revoked  0x03UL
 #endif
 
 /**************************************************************************************************/
 /* End fixups section for NRF54L15_XXAA                                                           */
+/**************************************************************************************************/
+
+/**************************************************************************************************/
+/* Start fixups section for NRF54LC10A_XXAA                                                       */
+/**************************************************************************************************/
+
+#if defined(NRF54LC10A_XXAA)
+    #define TRNG_CLK_DIV 1
+#endif
+
+/**************************************************************************************************/
+/* End fixups section for NRF54LC10A_XXAA                                                         */
 /**************************************************************************************************/
 
 /**************************************************************************************************/
@@ -550,6 +596,16 @@
 #if defined(NRF54LM20A_XXAA)
     #define TRNG_CLK_DIV 1
     #define I2S_MCKFREQ_FACTOR 1048576
+
+    #define TDM_MCKCONST_FACTOR 1048576
+    #define TDM_CK_DIV_FACTOR   4096
+    #define TDM_MIN_TRANSFER_SIZE 3
+    #define TDM_PSEL_MASK 0x8000007F
+    #define TDM_TX0_CHANNEL_NEEDED
+
+    #define KMU_TASKS_REVOKE_POLICY_Rotating 0x01UL
+    #define KMU_TASKS_REVOKE_POLICY_Locked   0x02UL
+    #define KMU_TASKS_REVOKE_POLICY_Revoked  0x03UL
 #endif
 
 /**************************************************************************************************/
@@ -563,10 +619,33 @@
 #if defined(NRF54LM20B_XXAA)
     #define TRNG_CLK_DIV 1
     #define I2S_MCKFREQ_FACTOR 1048576
+
+    #define TDM_MCKCONST_FACTOR 1048576
+    #define TDM_CK_DIV_FACTOR   4096
+    #define TDM_MIN_TRANSFER_SIZE 3
+    #define TDM_PSEL_MASK 0x8000007F
+    #define TDM_TX0_CHANNEL_NEEDED
+
+    #define KMU_TASKS_REVOKE_POLICY_Rotating 0x01UL
+    #define KMU_TASKS_REVOKE_POLICY_Locked   0x02UL
+    #define KMU_TASKS_REVOKE_POLICY_Revoked  0x03UL
 #endif
 
 /**************************************************************************************************/
 /* End fixups section for NRF54LM20B_XXAA                                                         */
+/**************************************************************************************************/
+
+/**************************************************************************************************/
+/* Start fixups section for NRF54LS05A_XXAA                                                       */
+/**************************************************************************************************/
+
+#if defined(NRF54LS05A_XXAA)
+    #define GPIOTE_SECURE_SUFFIX_OVERRIDE NONSECURE
+    #define TRNG_CLK_DIV 1
+#endif
+
+/**************************************************************************************************/
+/* End fixups section for NRF54LS05A_XXAA                                                         */
 /**************************************************************************************************/
 
 /**************************************************************************************************/
@@ -588,6 +667,10 @@
 
 #if defined(NRF54LV10A_XXAA)
     #define TRNG_CLK_DIV 1
+
+    #define KMU_TASKS_REVOKE_POLICY_Rotating 0x01UL
+    #define KMU_TASKS_REVOKE_POLICY_Locked   0x02UL
+    #define KMU_TASKS_REVOKE_POLICY_Revoked  0x03UL
 #endif
 
 /**************************************************************************************************/
@@ -603,6 +686,16 @@
     #define ADDRESS_BUS_Pos (18UL)
     #define ADDRESS_BUS_Msk (0x3FUL << ADDRESS_BUS_Pos)
     #define TRNG_CLK_DIV 1
+
+    #define TDM_MCKCONST_FACTOR 1048576
+    #define TDM_CK_DIV_FACTOR   4096
+    #define TDM_MIN_TRANSFER_SIZE 3
+    #define TDM_PSEL_MASK 0xFFFFFFFF
+    #define TDM_TX0_CHANNEL_NEEDED
+
+    #define KMU_TASKS_REVOKE_POLICY_Rotating 0x01UL
+    #define KMU_TASKS_REVOKE_POLICY_Locked   0x02UL
+    #define KMU_TASKS_REVOKE_POLICY_Revoked  0x03UL
 #endif
 
 /**************************************************************************************************/
@@ -610,13 +703,68 @@
 /**************************************************************************************************/
 
 /**************************************************************************************************/
-/* Start fixups section for NRF7140_XXAA                                                          */
+/* Start fixups section for NRF9220_XXAA                                                          */
 /**************************************************************************************************/
-#if defined(NRF7140_XXAA)
+#if defined(NRF9220_XXAA)
     #include "mdk/haltium_interim.h"
+
+    #define DPPIC020_CH_NUM (DPPIC020_CH_NUM_MAX + 1UL)
+    #define DPPIC030_CH_NUM (DPPIC030_CH_NUM_MAX + 1UL)
+    #define DPPIC120_CH_NUM (DPPIC120_CH_NUM_MAX + 1UL)
+    #define DPPIC130_CH_NUM (DPPIC130_CH_NUM_MAX + 1UL)
+    #define DPPIC131_CH_NUM (DPPIC131_CH_NUM_MAX + 1UL)
+    #define DPPIC132_CH_NUM (DPPIC132_CH_NUM_MAX + 1UL)
+    #define DPPIC133_CH_NUM (DPPIC133_CH_NUM_MAX + 1UL)
+    #define DPPIC134_CH_NUM (DPPIC134_CH_NUM_MAX + 1UL)
+
+    #define DPPIC020_GROUP_NUM (DPPIC020_GROUP_NUM_MAX + 1UL)
+    #define DPPIC030_GROUP_NUM (DPPIC030_GROUP_NUM_MAX + 1UL)
+    #define DPPIC120_GROUP_NUM (DPPIC120_GROUP_NUM_MAX + 1UL)
+    #define DPPIC130_GROUP_NUM (DPPIC130_GROUP_NUM_MAX + 1UL)
+    #define DPPIC131_GROUP_NUM (DPPIC131_GROUP_NUM_MAX + 1UL)
+    #define DPPIC132_GROUP_NUM (DPPIC132_GROUP_NUM_MAX + 1UL)
+    #define DPPIC133_GROUP_NUM (DPPIC133_GROUP_NUM_MAX + 1UL)
+    #define DPPIC134_GROUP_NUM (DPPIC134_GROUP_NUM_MAX + 1UL)
+
+    #define EGU130_CH_NUM (EGU130_CH_NUM_MAX + 1UL)
+    #define TIMER120_CC_NUM (TIMER120_CC_NUM_MAX + 1UL)
+    #define TIMER130_CC_NUM (TIMER130_CC_NUM_MAX + 1UL)
+    #define TIMER131_CC_NUM (TIMER131_CC_NUM_MAX + 1UL)
+    #define TIMER132_CC_NUM (TIMER132_CC_NUM_MAX + 1UL)
+    #define TIMER133_CC_NUM (TIMER133_CC_NUM_MAX + 1UL)
+
+    #define TIMER120_MAX_SIZE TIMER120_MAX_SIZE_SIZE
+    #define TIMER130_MAX_SIZE TIMER130_MAX_SIZE_SIZE
+    #define TIMER131_MAX_SIZE TIMER131_MAX_SIZE_SIZE
+    #define TIMER132_MAX_SIZE TIMER132_MAX_SIZE_SIZE
+    #define TIMER133_MAX_SIZE TIMER133_MAX_SIZE_SIZE
+
+    #define P0_PIN_NUM P0_PIN_NUM_SIZE
+    #define P1_PIN_NUM P1_PIN_NUM_SIZE
+    #define P2_PIN_NUM P2_PIN_NUM_SIZE
+    #define P5_PIN_NUM P5_PIN_NUM_SIZE
+    #define P10_PIN_NUM P10_PIN_NUM_SIZE
+    #define P12_PIN_NUM P12_PIN_NUM_SIZE
+    #define RTC130_CC_NUM RTC130_CC_NUM_SIZE
+
+    #if defined(NRF_TRUSTZONE_NONSECURE)
+        #if defined(NRF_APPLICATION)
+            #define GRTC_IRQ_GROUP 2
+            #define GPIOTE_IRQ_GROUP 0
+        #endif
+    #elif defined(NRF_PPR)
+        #define GRTC_IRQ_GROUP 7
+        #define GPIOTE_IRQ_GROUP 0
+    #else
+        #if defined(NRF_APPLICATION)
+            #define GRTC_IRQ_GROUP 3
+            #define GPIOTE_IRQ_GROUP 1
+        #endif
+    #endif
+
 #endif
 /**************************************************************************************************/
-/* End fixups section for NRF7140_XXAA                                                            */
+/* End fixups section for NRF9220_XXAA                                                            */
 /**************************************************************************************************/
 
 /**************************************************************************************************/

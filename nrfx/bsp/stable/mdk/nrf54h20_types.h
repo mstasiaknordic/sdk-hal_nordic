@@ -7091,9 +7091,10 @@ typedef struct {
   */
 typedef struct {
   __IOM uint32_t  LFXOCONFIG;                        /*!< (@ 0x00000000) LFXO configuration.                                   */
-  __IOM uint32_t  LFXOCAL;                           /*!< (@ 0x00000004) LFXO calibration needed. Must be written to 0xFFFFFFFF
-                                                                         after any modification of the LFXO board circuit, load
-                                                                         capacitance, or crystal swap.*/
+  __IOM uint32_t  LFXOCAL;                           /*!< (@ 0x00000004) LFXO calibration requested. Must be written to
+                                                                         0xFFFFFFFF after any modification of the LFXO board
+                                                                         circuit, load capacitance, or crystal swap, or update
+                                                                         of the register LFOSC.LFXOCONFIG.*/
   __IOM uint32_t  LFRCAUTOCALCONFIG;                 /*!< (@ 0x00000008) LFRC autocalibration configuration.                   */
 } NRF_BICR_LFOSC_Type;                               /*!< Size = 12 (0x00C)                                                    */
 
@@ -7146,13 +7147,13 @@ typedef struct {
   #define BICR_LFOSC_LFXOCONFIG_TIME_Unconfigured (0xFFFUL) /*!< Startup time has not been configured.                         */
 
 
-/* BICR_LFOSC_LFXOCAL: LFXO calibration needed. Must be written to 0xFFFFFFFF after any modification of the LFXO board circuit,
-                        load capacitance, or crystal swap. */
+/* BICR_LFOSC_LFXOCAL: LFXO calibration requested. Must be written to 0xFFFFFFFF after any modification of the LFXO board
+                        circuit, load capacitance, or crystal swap, or update of the register LFOSC.LFXOCONFIG. */
 
   #define BICR_LFOSC_LFXOCAL_ResetValue (0xFFFFFFFFUL) /*!< Reset value of LFXOCAL register.                                   */
 
-/* LFXOCAL @Bits 0..31 : LFXO calibration needed. Must be written to 0xFFFFFFFF after any modification of the LFXO board
-                         circuit, load capacitance, or crystal swap. */
+/* LFXOCAL @Bits 0..31 : LFXO calibration requested. Must be written to 0xFFFFFFFF after any modification of the LFXO board
+                         circuit, load capacitance, or crystal swap, or update of the register LFOSC.LFXOCONFIG. */
 
   #define BICR_LFOSC_LFXOCAL_LFXOCAL_Pos (0UL)       /*!< Position of LFXOCAL field.                                           */
   #define BICR_LFOSC_LFXOCAL_LFXOCAL_Msk (0xFFFFFFFFUL << BICR_LFOSC_LFXOCAL_LFXOCAL_Pos) /*!< Bit mask of LFXOCAL field.      */
@@ -7236,65 +7237,6 @@ typedef struct {
   #define BICR_HFXO_STARTUPTIME_TIME_Unconfigured (0xFFFFFFFFUL) /*!< Startup time has not been configured.                    */
 
 
-
-/* ==================================================== Struct BICR_TAMPC ==================================================== */
-/**
-  * @brief TAMPC [BICR_TAMPC] (unspecified)
-  */
-typedef struct {
-  __IOM uint32_t  TAMPERSWITCH;                      /*!< (@ 0x00000000) Configuration for external tamper switch detector.    */
-  __IOM uint32_t  ACTIVESHIELD;                      /*!< (@ 0x00000004) Configuration for active shield channels.             */
-} NRF_BICR_TAMPC_Type;                               /*!< Size = 8 (0x008)                                                     */
-
-/* BICR_TAMPC_TAMPERSWITCH: Configuration for external tamper switch detector. */
-  #define BICR_TAMPC_TAMPERSWITCH_ResetValue (0xFFFFFFFFUL) /*!< Reset value of TAMPERSWITCH register.                         */
-
-/* TAMPERSWITCH @Bits 0..3 : Tamper switch enable. */
-  #define BICR_TAMPC_TAMPERSWITCH_TAMPERSWITCH_Pos (0UL) /*!< Position of TAMPERSWITCH field.                                  */
-  #define BICR_TAMPC_TAMPERSWITCH_TAMPERSWITCH_Msk (0xFUL << BICR_TAMPC_TAMPERSWITCH_TAMPERSWITCH_Pos) /*!< Bit mask of
-                                                                            TAMPERSWITCH field.*/
-  #define BICR_TAMPC_TAMPERSWITCH_TAMPERSWITCH_Min (0x0UL) /*!< Min enumerator value of TAMPERSWITCH field.                    */
-  #define BICR_TAMPC_TAMPERSWITCH_TAMPERSWITCH_Max (0xFUL) /*!< Max enumerator value of TAMPERSWITCH field.                    */
-  #define BICR_TAMPC_TAMPERSWITCH_TAMPERSWITCH_Disabled (0xFUL) /*!< Tamper switch is disabled.                                */
-  #define BICR_TAMPC_TAMPERSWITCH_TAMPERSWITCH_Enabled (0x0UL) /*!< Tamper switch is enabled.                                  */
-
-
-/* BICR_TAMPC_ACTIVESHIELD: Configuration for active shield channels. */
-  #define BICR_TAMPC_ACTIVESHIELD_ResetValue (0xFFFFFFFFUL) /*!< Reset value of ACTIVESHIELD register.                         */
-
-/* CHEN0 @Bits 0..3 : Active shield enable for channel 0. */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN0_Pos (0UL)    /*!< Position of CHEN0 field.                                             */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN0_Msk (0xFUL << BICR_TAMPC_ACTIVESHIELD_CHEN0_Pos) /*!< Bit mask of CHEN0 field.         */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN0_Min (0x0UL)  /*!< Min enumerator value of CHEN0 field.                                 */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN0_Max (0xFUL)  /*!< Max enumerator value of CHEN0 field.                                 */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN0_Disabled (0xFUL) /*!< Active shield channel 0 is disabled.                             */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN0_Enabled (0x0UL) /*!< Active shield channel 0 is enabled.                               */
-
-/* CHEN1 @Bits 4..7 : Active shield enable for channel 1. */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN1_Pos (4UL)    /*!< Position of CHEN1 field.                                             */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN1_Msk (0xFUL << BICR_TAMPC_ACTIVESHIELD_CHEN1_Pos) /*!< Bit mask of CHEN1 field.         */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN1_Min (0x0UL)  /*!< Min enumerator value of CHEN1 field.                                 */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN1_Max (0xFUL)  /*!< Max enumerator value of CHEN1 field.                                 */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN1_Disabled (0xFUL) /*!< Active shield channel 1 is disabled.                             */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN1_Enabled (0x0UL) /*!< Active shield channel 1 is enabled.                               */
-
-/* CHEN2 @Bits 8..11 : Active shield enable for channel 2. */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN2_Pos (8UL)    /*!< Position of CHEN2 field.                                             */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN2_Msk (0xFUL << BICR_TAMPC_ACTIVESHIELD_CHEN2_Pos) /*!< Bit mask of CHEN2 field.         */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN2_Min (0x0UL)  /*!< Min enumerator value of CHEN2 field.                                 */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN2_Max (0xFUL)  /*!< Max enumerator value of CHEN2 field.                                 */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN2_Disabled (0xFUL) /*!< Active shield channel 2 is disabled.                             */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN2_Enabled (0x0UL) /*!< Active shield channel 2 is enabled.                               */
-
-/* CHEN3 @Bits 12..15 : Active shield enable for channel 3. */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN3_Pos (12UL)   /*!< Position of CHEN3 field.                                             */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN3_Msk (0xFUL << BICR_TAMPC_ACTIVESHIELD_CHEN3_Pos) /*!< Bit mask of CHEN3 field.         */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN3_Min (0x0UL)  /*!< Min enumerator value of CHEN3 field.                                 */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN3_Max (0xFUL)  /*!< Max enumerator value of CHEN3 field.                                 */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN3_Disabled (0xFUL) /*!< Active shield channel 3 is disabled.                             */
-  #define BICR_TAMPC_ACTIVESHIELD_CHEN3_Enabled (0x0UL) /*!< Active shield channel 3 is enabled.                               */
-
-
 /* ======================================================= Struct BICR ======================================================= */
 /**
   * @brief Board information configuration registers
@@ -7305,9 +7247,7 @@ typedef struct {
     __IM uint32_t RESERVED[2];
     __IOM NRF_BICR_LFOSC_Type LFOSC;                 /*!< (@ 0x00000018) (unspecified)                                         */
     __IOM NRF_BICR_HFXO_Type HFXO;                   /*!< (@ 0x00000024) (unspecified)                                         */
-    __IM uint32_t RESERVED1[2];
-    __IOM NRF_BICR_TAMPC_Type TAMPC;                 /*!< (@ 0x00000034) (unspecified)                                         */
-  } NRF_BICR_Type;                                   /*!< Size = 60 (0x03C)                                                    */
+  } NRF_BICR_Type;                                   /*!< Size = 44 (0x02C)                                                    */
 
 #endif                                               /*!< !defined(__ASSEMBLER__) && !defined(__ASSEMBLY__)                    */
 
@@ -48545,6 +48485,736 @@ typedef struct {
 #endif                                               /*!< !defined(__ASSEMBLER__) && !defined(__ASSEMBLY__)                    */
 
 /* =========================================================================================================================== */
+/* ================                                           MRAMC                                           ================ */
+/* =========================================================================================================================== */
+
+#if !defined(__ASSEMBLER__) && !defined(__ASSEMBLY__) /*!< Ignore C structs for assembly code.                                 */
+
+/* ==================================================== Struct MRAMC_ECC ===================================================== */
+/**
+  * @brief ECC [MRAMC_ECC] (unspecified)
+  */
+typedef struct {
+  __IOM uint32_t  ERROR;                             /*!< (@ 0x00000000) ECC Error status.                                     */
+  __IM  uint32_t  RESERVED;
+  __IM  uint32_t  ERRORADDR;                         /*!< (@ 0x00000008) Address of the first ECC error that could not be
+                                                                         corrected.*/
+} NRF_MRAMC_ECC_Type;                                /*!< Size = 12 (0x00C)                                                    */
+
+/* MRAMC_ECC_ERROR: ECC Error status. */
+  #define MRAMC_ECC_ERROR_ResetValue (0x00000000UL)  /*!< Reset value of ERROR register.                                       */
+
+/* ECCERROR @Bit 0 : ECC error detected for a read which could not be corrected. Write 0 to clear. */
+  #define MRAMC_ECC_ERROR_ECCERROR_Pos (0UL)         /*!< Position of ECCERROR field.                                          */
+  #define MRAMC_ECC_ERROR_ECCERROR_Msk (0x1UL << MRAMC_ECC_ERROR_ECCERROR_Pos) /*!< Bit mask of ECCERROR field.                */
+  #define MRAMC_ECC_ERROR_ECCERROR_Min (0x0UL)       /*!< Min enumerator value of ECCERROR field.                              */
+  #define MRAMC_ECC_ERROR_ECCERROR_Max (0x1UL)       /*!< Max enumerator value of ECCERROR field.                              */
+  #define MRAMC_ECC_ERROR_ECCERROR_NoEccError (0x0UL) /*!< ECC error not detected                                              */
+  #define MRAMC_ECC_ERROR_ECCERROR_EccError (0x1UL)  /*!< ECC error detected                                                   */
+
+
+/* MRAMC_ECC_ERRORADDR: Address of the first ECC error that could not be corrected. */
+  #define MRAMC_ECC_ERRORADDR_ResetValue (0xFFFFFFFFUL) /*!< Reset value of ERRORADDR register.                                */
+
+/* ERRORADDR @Bits 0..31 : Address */
+  #define MRAMC_ECC_ERRORADDR_ERRORADDR_Pos (0UL)    /*!< Position of ERRORADDR field.                                         */
+  #define MRAMC_ECC_ERRORADDR_ERRORADDR_Msk (0xFFFFFFFFUL << MRAMC_ECC_ERRORADDR_ERRORADDR_Pos) /*!< Bit mask of ERRORADDR
+                                                                            field.*/
+
+
+
+/* ================================================= Struct MRAMC_LOWAVGCURR ================================================= */
+/**
+  * @brief LOWAVGCURR [MRAMC_LOWAVGCURR] (unspecified)
+  */
+typedef struct {
+  __IOM uint32_t  READ;                              /*!< (@ 0x00000000) Preload timeout value for low average current in case
+                                                                         of read*/
+  __IOM uint32_t  WRITE;                             /*!< (@ 0x00000004) Preload timeout value for low average current in case
+                                                                         of write*/
+  __IOM uint32_t  ERASE;                             /*!< (@ 0x00000008) Preload timeout value for low average current in case
+                                                                         of erase*/
+} NRF_MRAMC_LOWAVGCURR_Type;                         /*!< Size = 12 (0x00C)                                                    */
+
+/* MRAMC_LOWAVGCURR_READ: Preload timeout value for low average current in case of read */
+  #define MRAMC_LOWAVGCURR_READ_ResetValue (0x00000000UL) /*!< Reset value of READ register.                                   */
+
+/* VALUE @Bits 0..11 : Preload value */
+  #define MRAMC_LOWAVGCURR_READ_VALUE_Pos (0UL)      /*!< Position of VALUE field.                                             */
+  #define MRAMC_LOWAVGCURR_READ_VALUE_Msk (0xFFFUL << MRAMC_LOWAVGCURR_READ_VALUE_Pos) /*!< Bit mask of VALUE field.           */
+  #define MRAMC_LOWAVGCURR_READ_VALUE_Min (0x000UL)  /*!< Min value of VALUE field.                                            */
+  #define MRAMC_LOWAVGCURR_READ_VALUE_Max (0xFFFUL)  /*!< Max size of VALUE field.                                             */
+
+
+/* MRAMC_LOWAVGCURR_WRITE: Preload timeout value for low average current in case of write */
+  #define MRAMC_LOWAVGCURR_WRITE_ResetValue (0x00000000UL) /*!< Reset value of WRITE register.                                 */
+
+/* VALUE @Bits 0..11 : Preload value */
+  #define MRAMC_LOWAVGCURR_WRITE_VALUE_Pos (0UL)     /*!< Position of VALUE field.                                             */
+  #define MRAMC_LOWAVGCURR_WRITE_VALUE_Msk (0xFFFUL << MRAMC_LOWAVGCURR_WRITE_VALUE_Pos) /*!< Bit mask of VALUE field.         */
+  #define MRAMC_LOWAVGCURR_WRITE_VALUE_Min (0x000UL) /*!< Min value of VALUE field.                                            */
+  #define MRAMC_LOWAVGCURR_WRITE_VALUE_Max (0xFFFUL) /*!< Max size of VALUE field.                                             */
+
+
+/* MRAMC_LOWAVGCURR_ERASE: Preload timeout value for low average current in case of erase */
+  #define MRAMC_LOWAVGCURR_ERASE_ResetValue (0x00000000UL) /*!< Reset value of ERASE register.                                 */
+
+/* VALUE @Bits 0..11 : Preload value */
+  #define MRAMC_LOWAVGCURR_ERASE_VALUE_Pos (0UL)     /*!< Position of VALUE field.                                             */
+  #define MRAMC_LOWAVGCURR_ERASE_VALUE_Msk (0xFFFUL << MRAMC_LOWAVGCURR_ERASE_VALUE_Pos) /*!< Bit mask of VALUE field.         */
+  #define MRAMC_LOWAVGCURR_ERASE_VALUE_Min (0x000UL) /*!< Min value of VALUE field.                                            */
+  #define MRAMC_LOWAVGCURR_ERASE_VALUE_Max (0xFFFUL) /*!< Max size of VALUE field.                                             */
+
+
+
+/* =================================================== Struct MRAMC_POWER ==================================================== */
+/**
+  * @brief POWER [MRAMC_POWER] (unspecified)
+  */
+typedef struct {
+  __IOM uint32_t  INIT;                              /*!< (@ 0x00000000) Initiates power up or down sequence.                  */
+  __IOM uint32_t  AUTOPOWERDOWN;                     /*!< (@ 0x00000004) Configures the automatic power down feature using the
+                                                                         inactive time period of MRAM.*/
+  __IM  uint32_t  RESERVED;
+  __IM  uint32_t  STATUS;                            /*!< (@ 0x0000000C) Status of the power up/down sequence.                 */
+  __IM  uint32_t  POWERUPACK;                        /*!< (@ 0x00000010) Status of the power control signals acknowledgement
+                                                                         during power up sequence.*/
+  __IM  uint32_t  POWERDOWNACK;                      /*!< (@ 0x00000014) Status of the power control signals acknowledgement
+                                                                         during power down sequence.*/
+} NRF_MRAMC_POWER_Type;                              /*!< Size = 24 (0x018)                                                    */
+
+/* MRAMC_POWER_INIT: Initiates power up or down sequence. */
+  #define MRAMC_POWER_INIT_ResetValue (0x00000000UL) /*!< Reset value of INIT register.                                        */
+
+/* MODE @Bits 0..1 : Power mode. */
+  #define MRAMC_POWER_INIT_MODE_Pos (0UL)            /*!< Position of MODE field.                                              */
+  #define MRAMC_POWER_INIT_MODE_Msk (0x3UL << MRAMC_POWER_INIT_MODE_Pos) /*!< Bit mask of MODE field.                          */
+  #define MRAMC_POWER_INIT_MODE_Min (0x0UL)          /*!< Min enumerator value of MODE field.                                  */
+  #define MRAMC_POWER_INIT_MODE_Max (0x3UL)          /*!< Max enumerator value of MODE field.                                  */
+  #define MRAMC_POWER_INIT_MODE_NoOperation (0x0UL)  /*!< No change in power mode                                              */
+  #define MRAMC_POWER_INIT_MODE_PowerUp (0x1UL)      /*!< Triggers power up sequence. Ignored if MRAM is already in Active mode
+                                                          or Standby mode.*/
+  #define MRAMC_POWER_INIT_MODE_PowerDown (0x2UL)    /*!< Initiates power down sequence. Ignored if MRAM is already in MRAM_OFF
+                                                          mode.*/
+  #define MRAMC_POWER_INIT_MODE_PowerDownTrimRet (0x3UL) /*!< Initiates power down sequence with trim retained. Ignored if MRAM
+                                                              is already in MRAM_OFF_TRIM_RETAIN mode.*/
+
+/* KEY @Bits 16..31 : Key to enable the writing to this register. */
+  #define MRAMC_POWER_INIT_KEY_Pos (16UL)            /*!< Position of KEY field.                                               */
+  #define MRAMC_POWER_INIT_KEY_Msk (0xFFFFUL << MRAMC_POWER_INIT_KEY_Pos) /*!< Bit mask of KEY field.                          */
+  #define MRAMC_POWER_INIT_KEY_Min (0x0UL)           /*!< Min enumerator value of KEY field.                                   */
+  #define MRAMC_POWER_INIT_KEY_Max (0xA66DUL)        /*!< Max enumerator value of KEY field.                                   */
+  #define MRAMC_POWER_INIT_KEY_Disable (0x0000UL)    /*!< Disable the writing to this register                                 */
+  #define MRAMC_POWER_INIT_KEY_Enable (0xA66DUL)     /*!< Enable the writing to this register                                  */
+
+
+/* MRAMC_POWER_AUTOPOWERDOWN: Configures the automatic power down feature using the inactive time period of MRAM. */
+  #define MRAMC_POWER_AUTOPOWERDOWN_ResetValue (0x00000000UL) /*!< Reset value of AUTOPOWERDOWN register.                      */
+
+/* TIMEOUTVALUE @Bits 0..15 : Timeout value for the power down. */
+  #define MRAMC_POWER_AUTOPOWERDOWN_TIMEOUTVALUE_Pos (0UL) /*!< Position of TIMEOUTVALUE field.                                */
+  #define MRAMC_POWER_AUTOPOWERDOWN_TIMEOUTVALUE_Msk (0xFFFFUL << MRAMC_POWER_AUTOPOWERDOWN_TIMEOUTVALUE_Pos) /*!< Bit mask of
+                                                                            TIMEOUTVALUE field.*/
+  #define MRAMC_POWER_AUTOPOWERDOWN_TIMEOUTVALUE_Min (0x0000UL) /*!< Min value of TIMEOUTVALUE field.                          */
+  #define MRAMC_POWER_AUTOPOWERDOWN_TIMEOUTVALUE_Max (0xFFFFUL) /*!< Max size of TIMEOUTVALUE field.                           */
+
+/* POWERDOWNCFG @Bit 30 : Power down mode when the timeout happens. */
+  #define MRAMC_POWER_AUTOPOWERDOWN_POWERDOWNCFG_Pos (30UL) /*!< Position of POWERDOWNCFG field.                               */
+  #define MRAMC_POWER_AUTOPOWERDOWN_POWERDOWNCFG_Msk (0x1UL << MRAMC_POWER_AUTOPOWERDOWN_POWERDOWNCFG_Pos) /*!< Bit mask of
+                                                                            POWERDOWNCFG field.*/
+  #define MRAMC_POWER_AUTOPOWERDOWN_POWERDOWNCFG_Min (0x0UL) /*!< Min enumerator value of POWERDOWNCFG field.                  */
+  #define MRAMC_POWER_AUTOPOWERDOWN_POWERDOWNCFG_Max (0x1UL) /*!< Max enumerator value of POWERDOWNCFG field.                  */
+  #define MRAMC_POWER_AUTOPOWERDOWN_POWERDOWNCFG_MramOffTrimRetain (0x0UL) /*!< Power mode is MRAM_OFF_TRIM_RETAIN             */
+  #define MRAMC_POWER_AUTOPOWERDOWN_POWERDOWNCFG_MramOff (0x1UL) /*!< Power mode is MRAM_OFF                                   */
+
+/* ENABLE @Bit 31 : Enable the automatic power down feature. */
+  #define MRAMC_POWER_AUTOPOWERDOWN_ENABLE_Pos (31UL) /*!< Position of ENABLE field.                                           */
+  #define MRAMC_POWER_AUTOPOWERDOWN_ENABLE_Msk (0x1UL << MRAMC_POWER_AUTOPOWERDOWN_ENABLE_Pos) /*!< Bit mask of ENABLE field.  */
+  #define MRAMC_POWER_AUTOPOWERDOWN_ENABLE_Min (0x0UL) /*!< Min enumerator value of ENABLE field.                              */
+  #define MRAMC_POWER_AUTOPOWERDOWN_ENABLE_Max (0x1UL) /*!< Max enumerator value of ENABLE field.                              */
+  #define MRAMC_POWER_AUTOPOWERDOWN_ENABLE_Disable (0x0UL) /*!< Disable the automatic power down feature                       */
+  #define MRAMC_POWER_AUTOPOWERDOWN_ENABLE_Enable (0x1UL) /*!< Enable the automatic power down feature                         */
+
+
+/* MRAMC_POWER_STATUS: Status of the power up/down sequence. */
+  #define MRAMC_POWER_STATUS_ResetValue (0x00000000UL) /*!< Reset value of STATUS register.                                    */
+
+/* STATE @Bits 0..3 : The current power up/down state. */
+  #define MRAMC_POWER_STATUS_STATE_Pos (0UL)         /*!< Position of STATE field.                                             */
+  #define MRAMC_POWER_STATUS_STATE_Msk (0xFUL << MRAMC_POWER_STATUS_STATE_Pos) /*!< Bit mask of STATE field.                   */
+  #define MRAMC_POWER_STATUS_STATE_Min (0x0UL)       /*!< Min enumerator value of STATE field.                                 */
+  #define MRAMC_POWER_STATUS_STATE_Max (0x8UL)       /*!< Max enumerator value of STATE field.                                 */
+  #define MRAMC_POWER_STATUS_STATE_Off (0x0UL)       /*!< MRAM is OFF                                                          */
+  #define MRAMC_POWER_STATUS_STATE_PowerUpSeq (0x1UL) /*!< MRAM power up sequence is active                                    */
+  #define MRAMC_POWER_STATUS_STATE_TrimConfigSeq (0x2UL) /*!< Request for the MRAM trim configuration.                         */
+  #define MRAMC_POWER_STATUS_STATE_TrimConfigWait (0x3UL) /*!< Waiting for the MRAM trim configuration to complete.            */
+  #define MRAMC_POWER_STATUS_STATE_TrimConfigDone (0x4UL) /*!< The MRAM trim configuration to completed (This is momentary
+                                                               state).*/
+  #define MRAMC_POWER_STATUS_STATE_Standby (0x5UL)   /*!< MRAM is in standby mode.                                             */
+  #define MRAMC_POWER_STATUS_STATE_Active (0x6UL)    /*!< MRAM is in active mode (or in standby mode)                          */
+  #define MRAMC_POWER_STATUS_STATE_PowerDownSeq (0x7UL) /*!< MRAM power down sequence is active                                */
+  #define MRAMC_POWER_STATUS_STATE_OffTrimRetain (0x8UL) /*!< MRAM is OFF with trim configuration in retain                    */
+
+
+/* MRAMC_POWER_POWERUPACK: Status of the power control signals acknowledgement during power up sequence. */
+  #define MRAMC_POWER_POWERUPACK_ResetValue (0x00000000UL) /*!< Reset value of POWERUPACK register.                            */
+
+/* VREFVPR @Bit 0 : Waiting for VREF and VPR up ACK or not */
+  #define MRAMC_POWER_POWERUPACK_VREFVPR_Pos (0UL)   /*!< Position of VREFVPR field.                                           */
+  #define MRAMC_POWER_POWERUPACK_VREFVPR_Msk (0x1UL << MRAMC_POWER_POWERUPACK_VREFVPR_Pos) /*!< Bit mask of VREFVPR field.     */
+  #define MRAMC_POWER_POWERUPACK_VREFVPR_Min (0x0UL) /*!< Min enumerator value of VREFVPR field.                               */
+  #define MRAMC_POWER_POWERUPACK_VREFVPR_Max (0x1UL) /*!< Max enumerator value of VREFVPR field.                               */
+  #define MRAMC_POWER_POWERUPACK_VREFVPR_Busy (0x0UL) /*!< Busy                                                                */
+  #define MRAMC_POWER_POWERUPACK_VREFVPR_Ready (0x1UL) /*!< Ready                                                              */
+
+/* VDD @Bit 2 : Waiting for VDD up ACK or not */
+  #define MRAMC_POWER_POWERUPACK_VDD_Pos (2UL)       /*!< Position of VDD field.                                               */
+  #define MRAMC_POWER_POWERUPACK_VDD_Msk (0x1UL << MRAMC_POWER_POWERUPACK_VDD_Pos) /*!< Bit mask of VDD field.                 */
+  #define MRAMC_POWER_POWERUPACK_VDD_Min (0x0UL)     /*!< Min enumerator value of VDD field.                                   */
+  #define MRAMC_POWER_POWERUPACK_VDD_Max (0x1UL)     /*!< Max enumerator value of VDD field.                                   */
+  #define MRAMC_POWER_POWERUPACK_VDD_Busy (0x0UL)    /*!< Busy                                                                 */
+  #define MRAMC_POWER_POWERUPACK_VDD_Ready (0x1UL)   /*!< Ready                                                                */
+
+/* VDDCFG @Bit 3 : Waiting for VDD_CFG up ACK or not */
+  #define MRAMC_POWER_POWERUPACK_VDDCFG_Pos (3UL)    /*!< Position of VDDCFG field.                                            */
+  #define MRAMC_POWER_POWERUPACK_VDDCFG_Msk (0x1UL << MRAMC_POWER_POWERUPACK_VDDCFG_Pos) /*!< Bit mask of VDDCFG field.        */
+  #define MRAMC_POWER_POWERUPACK_VDDCFG_Min (0x0UL)  /*!< Min enumerator value of VDDCFG field.                                */
+  #define MRAMC_POWER_POWERUPACK_VDDCFG_Max (0x1UL)  /*!< Max enumerator value of VDDCFG field.                                */
+  #define MRAMC_POWER_POWERUPACK_VDDCFG_Busy (0x0UL) /*!< Busy                                                                 */
+  #define MRAMC_POWER_POWERUPACK_VDDCFG_Ready (0x1UL) /*!< Ready                                                               */
+
+/* VDDA @Bit 4 : Waiting for VDDA up ACK or not */
+  #define MRAMC_POWER_POWERUPACK_VDDA_Pos (4UL)      /*!< Position of VDDA field.                                              */
+  #define MRAMC_POWER_POWERUPACK_VDDA_Msk (0x1UL << MRAMC_POWER_POWERUPACK_VDDA_Pos) /*!< Bit mask of VDDA field.              */
+  #define MRAMC_POWER_POWERUPACK_VDDA_Min (0x0UL)    /*!< Min enumerator value of VDDA field.                                  */
+  #define MRAMC_POWER_POWERUPACK_VDDA_Max (0x1UL)    /*!< Max enumerator value of VDDA field.                                  */
+  #define MRAMC_POWER_POWERUPACK_VDDA_Busy (0x0UL)   /*!< Busy                                                                 */
+  #define MRAMC_POWER_POWERUPACK_VDDA_Ready (0x1UL)  /*!< Ready                                                                */
+
+
+/* MRAMC_POWER_POWERDOWNACK: Status of the power control signals acknowledgement during power down sequence. */
+  #define MRAMC_POWER_POWERDOWNACK_ResetValue (0x00000000UL) /*!< Reset value of POWERDOWNACK register.                        */
+
+/* VREFVPR @Bit 0 : Waiting for VREF and VPR down ACK or not */
+  #define MRAMC_POWER_POWERDOWNACK_VREFVPR_Pos (0UL) /*!< Position of VREFVPR field.                                           */
+  #define MRAMC_POWER_POWERDOWNACK_VREFVPR_Msk (0x1UL << MRAMC_POWER_POWERDOWNACK_VREFVPR_Pos) /*!< Bit mask of VREFVPR field. */
+  #define MRAMC_POWER_POWERDOWNACK_VREFVPR_Min (0x0UL) /*!< Min enumerator value of VREFVPR field.                             */
+  #define MRAMC_POWER_POWERDOWNACK_VREFVPR_Max (0x1UL) /*!< Max enumerator value of VREFVPR field.                             */
+  #define MRAMC_POWER_POWERDOWNACK_VREFVPR_Busy (0x0UL) /*!< Busy                                                              */
+  #define MRAMC_POWER_POWERDOWNACK_VREFVPR_Ready (0x1UL) /*!< Ready                                                            */
+
+/* VDD @Bit 2 : Waiting for VDD down ACK or not */
+  #define MRAMC_POWER_POWERDOWNACK_VDD_Pos (2UL)     /*!< Position of VDD field.                                               */
+  #define MRAMC_POWER_POWERDOWNACK_VDD_Msk (0x1UL << MRAMC_POWER_POWERDOWNACK_VDD_Pos) /*!< Bit mask of VDD field.             */
+  #define MRAMC_POWER_POWERDOWNACK_VDD_Min (0x0UL)   /*!< Min enumerator value of VDD field.                                   */
+  #define MRAMC_POWER_POWERDOWNACK_VDD_Max (0x1UL)   /*!< Max enumerator value of VDD field.                                   */
+  #define MRAMC_POWER_POWERDOWNACK_VDD_Busy (0x0UL)  /*!< Busy                                                                 */
+  #define MRAMC_POWER_POWERDOWNACK_VDD_Ready (0x1UL) /*!< Ready                                                                */
+
+/* VDDCFG @Bit 3 : Waiting for VDD_CFG down ACK or not */
+  #define MRAMC_POWER_POWERDOWNACK_VDDCFG_Pos (3UL)  /*!< Position of VDDCFG field.                                            */
+  #define MRAMC_POWER_POWERDOWNACK_VDDCFG_Msk (0x1UL << MRAMC_POWER_POWERDOWNACK_VDDCFG_Pos) /*!< Bit mask of VDDCFG field.    */
+  #define MRAMC_POWER_POWERDOWNACK_VDDCFG_Min (0x0UL) /*!< Min enumerator value of VDDCFG field.                               */
+  #define MRAMC_POWER_POWERDOWNACK_VDDCFG_Max (0x1UL) /*!< Max enumerator value of VDDCFG field.                               */
+  #define MRAMC_POWER_POWERDOWNACK_VDDCFG_Busy (0x0UL) /*!< Busy                                                               */
+  #define MRAMC_POWER_POWERDOWNACK_VDDCFG_Ready (0x1UL) /*!< Ready                                                             */
+
+/* VDDA @Bit 4 : Waiting for VDDA down ACK or not */
+  #define MRAMC_POWER_POWERDOWNACK_VDDA_Pos (4UL)    /*!< Position of VDDA field.                                              */
+  #define MRAMC_POWER_POWERDOWNACK_VDDA_Msk (0x1UL << MRAMC_POWER_POWERDOWNACK_VDDA_Pos) /*!< Bit mask of VDDA field.          */
+  #define MRAMC_POWER_POWERDOWNACK_VDDA_Min (0x0UL)  /*!< Min enumerator value of VDDA field.                                  */
+  #define MRAMC_POWER_POWERDOWNACK_VDDA_Max (0x1UL)  /*!< Max enumerator value of VDDA field.                                  */
+  #define MRAMC_POWER_POWERDOWNACK_VDDA_Busy (0x0UL) /*!< Busy                                                                 */
+  #define MRAMC_POWER_POWERDOWNACK_VDDA_Ready (0x1UL) /*!< Ready                                                               */
+
+
+
+/* ==================================================== Struct MRAMC_TRIM ==================================================== */
+/**
+  * @brief TRIM [MRAMC_TRIM] (unspecified)
+  */
+typedef struct {
+  __IOM uint32_t  DATAIN;                            /*!< (@ 0x00000000) Data to be written to the MRAM trim configuration.    */
+  __IM  uint32_t  DATAOUT;                           /*!< (@ 0x00000004) Data read from the MRAM trim configuration.           */
+  __IOM uint32_t  COUNT;                             /*!< (@ 0x00000008) Number of bits in the current data to be written to and
+                                                                         read from the trim configuration.*/
+  __IOM uint32_t  START;                             /*!< (@ 0x0000000C) Start shifting data for trim configuration.           */
+  __IM  uint32_t  READY;                             /*!< (@ 0x00000010) Status of shifting the MRAM trim configuration data.  */
+  __IOM uint32_t  DONE;                              /*!< (@ 0x00000014) This register is used to indicate to the MRAMC that the
+                                                                         whole MRAM trim configuration data write is completed.*/
+} NRF_MRAMC_TRIM_Type;                               /*!< Size = 24 (0x018)                                                    */
+
+/* MRAMC_TRIM_DATAIN: Data to be written to the MRAM trim configuration. */
+  #define MRAMC_TRIM_DATAIN_ResetValue (0xFFFFFFFFUL) /*!< Reset value of DATAIN register.                                     */
+
+/* DATAIN @Bits 0..31 : Data */
+  #define MRAMC_TRIM_DATAIN_DATAIN_Pos (0UL)         /*!< Position of DATAIN field.                                            */
+  #define MRAMC_TRIM_DATAIN_DATAIN_Msk (0xFFFFFFFFUL << MRAMC_TRIM_DATAIN_DATAIN_Pos) /*!< Bit mask of DATAIN field.           */
+
+
+/* MRAMC_TRIM_DATAOUT: Data read from the MRAM trim configuration. */
+  #define MRAMC_TRIM_DATAOUT_ResetValue (0x00000000UL) /*!< Reset value of DATAOUT register.                                   */
+
+/* DATAOUT @Bits 0..31 : Data */
+  #define MRAMC_TRIM_DATAOUT_DATAOUT_Pos (0UL)       /*!< Position of DATAOUT field.                                           */
+  #define MRAMC_TRIM_DATAOUT_DATAOUT_Msk (0xFFFFFFFFUL << MRAMC_TRIM_DATAOUT_DATAOUT_Pos) /*!< Bit mask of DATAOUT field.      */
+
+
+/* MRAMC_TRIM_COUNT: Number of bits in the current data to be written to and read from the trim configuration. */
+  #define MRAMC_TRIM_COUNT_ResetValue (0x00000020UL) /*!< Reset value of COUNT register.                                       */
+
+/* COUNT @Bits 0..5 : Number of bits to be written. */
+  #define MRAMC_TRIM_COUNT_COUNT_Pos (0UL)           /*!< Position of COUNT field.                                             */
+  #define MRAMC_TRIM_COUNT_COUNT_Msk (0x3FUL << MRAMC_TRIM_COUNT_COUNT_Pos) /*!< Bit mask of COUNT field.                      */
+  #define MRAMC_TRIM_COUNT_COUNT_Min (0x00UL)        /*!< Min value of COUNT field.                                            */
+  #define MRAMC_TRIM_COUNT_COUNT_Max (0x20UL)        /*!< Max size of COUNT field.                                             */
+
+
+/* MRAMC_TRIM_START: Start shifting data for trim configuration. */
+  #define MRAMC_TRIM_START_ResetValue (0x00000000UL) /*!< Reset value of START register.                                       */
+
+/* START @Bit 0 : Start trim configuration */
+  #define MRAMC_TRIM_START_START_Pos (0UL)           /*!< Position of START field.                                             */
+  #define MRAMC_TRIM_START_START_Msk (0x1UL << MRAMC_TRIM_START_START_Pos) /*!< Bit mask of START field.                       */
+  #define MRAMC_TRIM_START_START_Min (0x0UL)         /*!< Min enumerator value of START field.                                 */
+  #define MRAMC_TRIM_START_START_Max (0x1UL)         /*!< Max enumerator value of START field.                                 */
+  #define MRAMC_TRIM_START_START_NoOperation (0x0UL) /*!< No operation                                                         */
+  #define MRAMC_TRIM_START_START_Start (0x1UL)       /*!< Start trim config                                                    */
+
+/* KEY @Bits 16..31 : Key to enable the writing to this register. */
+  #define MRAMC_TRIM_START_KEY_Pos (16UL)            /*!< Position of KEY field.                                               */
+  #define MRAMC_TRIM_START_KEY_Msk (0xFFFFUL << MRAMC_TRIM_START_KEY_Pos) /*!< Bit mask of KEY field.                          */
+  #define MRAMC_TRIM_START_KEY_Min (0x0UL)           /*!< Min enumerator value of KEY field.                                   */
+  #define MRAMC_TRIM_START_KEY_Max (0xA66DUL)        /*!< Max enumerator value of KEY field.                                   */
+  #define MRAMC_TRIM_START_KEY_Disable (0x0000UL)    /*!< Disable the writing to this register                                 */
+  #define MRAMC_TRIM_START_KEY_Enable (0xA66DUL)     /*!< Enable the writing to this register                                  */
+
+
+/* MRAMC_TRIM_READY: Status of shifting the MRAM trim configuration data. */
+  #define MRAMC_TRIM_READY_ResetValue (0x00000001UL) /*!< Reset value of READY register.                                       */
+
+/* READY @Bit 0 : Shifting the MRAM trim configuration data is in progress or not. */
+  #define MRAMC_TRIM_READY_READY_Pos (0UL)           /*!< Position of READY field.                                             */
+  #define MRAMC_TRIM_READY_READY_Msk (0x1UL << MRAMC_TRIM_READY_READY_Pos) /*!< Bit mask of READY field.                       */
+  #define MRAMC_TRIM_READY_READY_Min (0x0UL)         /*!< Min enumerator value of READY field.                                 */
+  #define MRAMC_TRIM_READY_READY_Max (0x1UL)         /*!< Max enumerator value of READY field.                                 */
+  #define MRAMC_TRIM_READY_READY_Busy (0x0UL)        /*!< Shifting the MRAM trim configuration data is in progress.            */
+  #define MRAMC_TRIM_READY_READY_Ready (0x1UL)       /*!< Ready for shifting the next MRAM trim configuration data.            */
+
+
+/* MRAMC_TRIM_DONE: This register is used to indicate to the MRAMC that the whole MRAM trim configuration data write is
+                     completed. */
+
+  #define MRAMC_TRIM_DONE_ResetValue (0x00000000UL)  /*!< Reset value of DONE register.                                        */
+
+/* TRIMCOMPLETED @Bits 0..31 : Trim configuration is completed. */
+  #define MRAMC_TRIM_DONE_TRIMCOMPLETED_Pos (0UL)    /*!< Position of TRIMCOMPLETED field.                                     */
+  #define MRAMC_TRIM_DONE_TRIMCOMPLETED_Msk (0xFFFFFFFFUL << MRAMC_TRIM_DONE_TRIMCOMPLETED_Pos) /*!< Bit mask of TRIMCOMPLETED
+                                                                            field.*/
+  #define MRAMC_TRIM_DONE_TRIMCOMPLETED_Min (0x0UL)  /*!< Min enumerator value of TRIMCOMPLETED field.                         */
+  #define MRAMC_TRIM_DONE_TRIMCOMPLETED_Max (0xA66DA66DUL) /*!< Max enumerator value of TRIMCOMPLETED field.                   */
+  #define MRAMC_TRIM_DONE_TRIMCOMPLETED_TrimUnknown (0x00000000UL) /*!< Read: Trim configuration is unknown                    */
+  #define MRAMC_TRIM_DONE_TRIMCOMPLETED_TrimCompleted (0x00000001UL) /*!< Read: Trim configuration data write is completed.    */
+  #define MRAMC_TRIM_DONE_TRIMCOMPLETED_TrimComplete (0xA66DA66DUL) /*!< Write: Trim configuration data write is complete.     */
+  #define MRAMC_TRIM_DONE_TRIMCOMPLETED_NoOperation (0x00000000UL) /*!< Write ignored for all other values than 0xA66DA66D.    */
+
+
+
+/* ================================================= Struct MRAMC_CONFIGNVR ================================================== */
+/**
+  * @brief CONFIGNVR [MRAMC_CONFIGNVR] (unspecified)
+  */
+typedef struct {
+  __IOM uint32_t  PAGE[4];                           /*!< (@ 0x00000000) Configuration register for NVR page n                 */
+} NRF_MRAMC_CONFIGNVR_Type;                          /*!< Size = 16 (0x010)                                                    */
+
+/* MRAMC_CONFIGNVR_PAGE: Configuration register for NVR page n */
+  #define MRAMC_CONFIGNVR_PAGE_MaxCount (4UL)        /*!< Max size of PAGE[4] array.                                           */
+  #define MRAMC_CONFIGNVR_PAGE_MaxIndex (3UL)        /*!< Max index of PAGE[4] array.                                          */
+  #define MRAMC_CONFIGNVR_PAGE_MinIndex (0UL)        /*!< Min index of PAGE[4] array.                                          */
+  #define MRAMC_CONFIGNVR_PAGE_ResetValue (0xFFC00000UL) /*!< Reset value of PAGE[4] register.                                 */
+
+/* WEN @Bits 0..1 : Write enable. */
+  #define MRAMC_CONFIGNVR_PAGE_WEN_Pos (0UL)         /*!< Position of WEN field.                                               */
+  #define MRAMC_CONFIGNVR_PAGE_WEN_Msk (0x3UL << MRAMC_CONFIGNVR_PAGE_WEN_Pos) /*!< Bit mask of WEN field.                     */
+  #define MRAMC_CONFIGNVR_PAGE_WEN_Min (0x0UL)       /*!< Min enumerator value of WEN field.                                   */
+  #define MRAMC_CONFIGNVR_PAGE_WEN_Max (0x2UL)       /*!< Max enumerator value of WEN field.                                   */
+  #define MRAMC_CONFIGNVR_PAGE_WEN_DisableWrite (0x0UL) /*!< Write is disabled                                                 */
+  #define MRAMC_CONFIGNVR_PAGE_WEN_EnableNormalWrite (0x1UL) /*!< Normal write is enabled                                      */
+  #define MRAMC_CONFIGNVR_PAGE_WEN_EnableDirectWrite (0x2UL) /*!< Direct write is enabled                                      */
+
+/* EEN @Bits 4..5 : Erase enable. */
+  #define MRAMC_CONFIGNVR_PAGE_EEN_Pos (4UL)         /*!< Position of EEN field.                                               */
+  #define MRAMC_CONFIGNVR_PAGE_EEN_Msk (0x3UL << MRAMC_CONFIGNVR_PAGE_EEN_Pos) /*!< Bit mask of EEN field.                     */
+  #define MRAMC_CONFIGNVR_PAGE_EEN_Min (0x0UL)       /*!< Min enumerator value of EEN field.                                   */
+  #define MRAMC_CONFIGNVR_PAGE_EEN_Max (0x1UL)       /*!< Max enumerator value of EEN field.                                   */
+  #define MRAMC_CONFIGNVR_PAGE_EEN_DisableErase (0x0UL) /*!< Erase is disabled but read is allowed                             */
+  #define MRAMC_CONFIGNVR_PAGE_EEN_EnablePageErase (0x1UL) /*!< Erase page and read are allowed                                */
+
+/* LOCK @Bit 16 : Enables the lock for this register. */
+  #define MRAMC_CONFIGNVR_PAGE_LOCK_Pos (16UL)       /*!< Position of LOCK field.                                              */
+  #define MRAMC_CONFIGNVR_PAGE_LOCK_Msk (0x1UL << MRAMC_CONFIGNVR_PAGE_LOCK_Pos) /*!< Bit mask of LOCK field.                  */
+  #define MRAMC_CONFIGNVR_PAGE_LOCK_Min (0x0UL)      /*!< Min enumerator value of LOCK field.                                  */
+  #define MRAMC_CONFIGNVR_PAGE_LOCK_Max (0x1UL)      /*!< Max enumerator value of LOCK field.                                  */
+  #define MRAMC_CONFIGNVR_PAGE_LOCK_LockDisabled (0x0UL) /*!< Lock is disabled                                                 */
+  #define MRAMC_CONFIGNVR_PAGE_LOCK_LockEnabled (0x1UL) /*!< Lock is enabled                                                   */
+
+/* LREN @Bit 22 : Enable read access to the lower range of the NVR page, as defined by LRSIZE */
+  #define MRAMC_CONFIGNVR_PAGE_LREN_Pos (22UL)       /*!< Position of LREN field.                                              */
+  #define MRAMC_CONFIGNVR_PAGE_LREN_Msk (0x1UL << MRAMC_CONFIGNVR_PAGE_LREN_Pos) /*!< Bit mask of LREN field.                  */
+  #define MRAMC_CONFIGNVR_PAGE_LREN_Min (0x0UL)      /*!< Min enumerator value of LREN field.                                  */
+  #define MRAMC_CONFIGNVR_PAGE_LREN_Max (0x1UL)      /*!< Max enumerator value of LREN field.                                  */
+  #define MRAMC_CONFIGNVR_PAGE_LREN_Disabled (0x0UL) /*!< Read is disabled.                                                    */
+  #define MRAMC_CONFIGNVR_PAGE_LREN_Enabled (0x1UL)  /*!< Read is enabled                                                      */
+
+/* LWEN @Bit 23 : Enable write access to the lower range of the NVR page, as defined by LWSIZE */
+  #define MRAMC_CONFIGNVR_PAGE_LWEN_Pos (23UL)       /*!< Position of LWEN field.                                              */
+  #define MRAMC_CONFIGNVR_PAGE_LWEN_Msk (0x1UL << MRAMC_CONFIGNVR_PAGE_LWEN_Pos) /*!< Bit mask of LWEN field.                  */
+  #define MRAMC_CONFIGNVR_PAGE_LWEN_Min (0x0UL)      /*!< Min enumerator value of LWEN field.                                  */
+  #define MRAMC_CONFIGNVR_PAGE_LWEN_Max (0x1UL)      /*!< Max enumerator value of LWEN field.                                  */
+  #define MRAMC_CONFIGNVR_PAGE_LWEN_Disabled (0x0UL) /*!< Write is disabled.                                                   */
+  #define MRAMC_CONFIGNVR_PAGE_LWEN_Enabled (0x1UL)  /*!< Write is enabled                                                     */
+
+/* LRSIZE @Bits 24..27 : Size of part of the lower 2KB memory in the NVR page to disable read access */
+  #define MRAMC_CONFIGNVR_PAGE_LRSIZE_Pos (24UL)     /*!< Position of LRSIZE field.                                            */
+  #define MRAMC_CONFIGNVR_PAGE_LRSIZE_Msk (0xFUL << MRAMC_CONFIGNVR_PAGE_LRSIZE_Pos) /*!< Bit mask of LRSIZE field.            */
+  #define MRAMC_CONFIGNVR_PAGE_LRSIZE_Min (0x0UL)    /*!< Min value of LRSIZE field.                                           */
+  #define MRAMC_CONFIGNVR_PAGE_LRSIZE_Max (0xFUL)    /*!< Max size of LRSIZE field.                                            */
+
+/* LWSIZE @Bits 28..31 : Size of part of the lower 2KB memory in the NVR page to disable write access */
+  #define MRAMC_CONFIGNVR_PAGE_LWSIZE_Pos (28UL)     /*!< Position of LWSIZE field.                                            */
+  #define MRAMC_CONFIGNVR_PAGE_LWSIZE_Msk (0xFUL << MRAMC_CONFIGNVR_PAGE_LWSIZE_Pos) /*!< Bit mask of LWSIZE field.            */
+  #define MRAMC_CONFIGNVR_PAGE_LWSIZE_Min (0x0UL)    /*!< Min value of LWSIZE field.                                           */
+  #define MRAMC_CONFIGNVR_PAGE_LWSIZE_Max (0xFUL)    /*!< Max size of LWSIZE field.                                            */
+
+
+/* ====================================================== Struct MRAMC ======================================================= */
+/**
+  * @brief MRAM controller
+  */
+  typedef struct {                                   /*!< MRAMC Structure                                                      */
+    __IM uint32_t RESERVED[64];
+    __IOM uint32_t EVENTS_READY;                     /*!< (@ 0x00000100) Current operation is completed                        */
+    __IOM uint32_t EVENTS_READYNEXT;                 /*!< (@ 0x00000104) Ready to accept a new write operation                 */
+    __IOM uint32_t EVENTS_ECCERROR;                  /*!< (@ 0x00000108) ECC error detected but not corrected.                 */
+    __IM uint32_t RESERVED1;
+    __IOM uint32_t EVENTS_TRIMCONFIGREQ;             /*!< (@ 0x00000110) MRAM trim configuration request. The MRAMC is ready for
+                                                                         the MRAM trim configuration.*/
+    __IM uint32_t RESERVED2[123];
+    __IOM uint32_t INTEN;                            /*!< (@ 0x00000300) Enable or disable interrupt                           */
+    __IOM uint32_t INTENSET;                         /*!< (@ 0x00000304) Enable interrupt                                      */
+    __IOM uint32_t INTENCLR;                         /*!< (@ 0x00000308) Disable interrupt                                     */
+    __IM uint32_t INTPEND;                           /*!< (@ 0x0000030C) Pending interrupts                                    */
+    __IM uint32_t RESERVED3[60];
+    __IM uint32_t READY;                             /*!< (@ 0x00000400) MRAMC current operation status.                       */
+    __IM uint32_t READYNEXT;                         /*!< (@ 0x00000404) Ready next flag.                                      */
+    __IM uint32_t RESERVED4[2];
+    __IOM NRF_MRAMC_ECC_Type ECC;                    /*!< (@ 0x00000410) (unspecified)                                         */
+    __IM uint32_t RESERVED5[57];
+    __IOM uint32_t CONFIG;                           /*!< (@ 0x00000500) Configuration register                                */
+    __IOM uint32_t AUTOREADMODE;                     /*!< (@ 0x00000504) Automatically disables the write and erases on timeout
+                                                                         and enters into read mode.*/
+    __IOM uint32_t WAITSTATES;                       /*!< (@ 0x00000508) Waitstates for MRAM read access                       */
+    __IOM uint32_t READYNEXTTIMEOUT;                 /*!< (@ 0x0000050C) Preload timeout value for waiting for a next write    */
+    __IOM NRF_MRAMC_LOWAVGCURR_Type LOWAVGCURR;      /*!< (@ 0x00000510) (unspecified)                                         */
+    __IM uint32_t RESERVED6;
+    __IOM NRF_MRAMC_POWER_Type POWER;                /*!< (@ 0x00000520) (unspecified)                                         */
+    __IM uint32_t RESERVED7[2];
+    __IOM NRF_MRAMC_TRIM_Type TRIM;                  /*!< (@ 0x00000540) (unspecified)                                         */
+    __IM uint32_t RESERVED8[10];
+    __IOM NRF_MRAMC_CONFIGNVR_Type CONFIGNVR;        /*!< (@ 0x00000580) (unspecified)                                         */
+  } NRF_MRAMC_Type;                                  /*!< Size = 1424 (0x590)                                                  */
+
+/* MRAMC_EVENTS_READY: Current operation is completed */
+  #define MRAMC_EVENTS_READY_ResetValue (0x00000000UL) /*!< Reset value of EVENTS_READY register.                              */
+
+/* EVENTS_READY @Bit 0 : Current operation is completed */
+  #define MRAMC_EVENTS_READY_EVENTS_READY_Pos (0UL)  /*!< Position of EVENTS_READY field.                                      */
+  #define MRAMC_EVENTS_READY_EVENTS_READY_Msk (0x1UL << MRAMC_EVENTS_READY_EVENTS_READY_Pos) /*!< Bit mask of EVENTS_READY
+                                                                            field.*/
+  #define MRAMC_EVENTS_READY_EVENTS_READY_Min (0x0UL) /*!< Min enumerator value of EVENTS_READY field.                         */
+  #define MRAMC_EVENTS_READY_EVENTS_READY_Max (0x1UL) /*!< Max enumerator value of EVENTS_READY field.                         */
+  #define MRAMC_EVENTS_READY_EVENTS_READY_NotGenerated (0x0UL) /*!< Event not generated                                        */
+  #define MRAMC_EVENTS_READY_EVENTS_READY_Generated (0x1UL) /*!< Event generated                                               */
+
+
+/* MRAMC_EVENTS_READYNEXT: Ready to accept a new write operation */
+  #define MRAMC_EVENTS_READYNEXT_ResetValue (0x00000000UL) /*!< Reset value of EVENTS_READYNEXT register.                      */
+
+/* EVENTS_READYNEXT @Bit 0 : Ready to accept a new write operation */
+  #define MRAMC_EVENTS_READYNEXT_EVENTS_READYNEXT_Pos (0UL) /*!< Position of EVENTS_READYNEXT field.                           */
+  #define MRAMC_EVENTS_READYNEXT_EVENTS_READYNEXT_Msk (0x1UL << MRAMC_EVENTS_READYNEXT_EVENTS_READYNEXT_Pos) /*!< Bit mask of
+                                                                            EVENTS_READYNEXT field.*/
+  #define MRAMC_EVENTS_READYNEXT_EVENTS_READYNEXT_Min (0x0UL) /*!< Min enumerator value of EVENTS_READYNEXT field.             */
+  #define MRAMC_EVENTS_READYNEXT_EVENTS_READYNEXT_Max (0x1UL) /*!< Max enumerator value of EVENTS_READYNEXT field.             */
+  #define MRAMC_EVENTS_READYNEXT_EVENTS_READYNEXT_NotGenerated (0x0UL) /*!< Event not generated                                */
+  #define MRAMC_EVENTS_READYNEXT_EVENTS_READYNEXT_Generated (0x1UL) /*!< Event generated                                       */
+
+
+/* MRAMC_EVENTS_ECCERROR: ECC error detected but not corrected. */
+  #define MRAMC_EVENTS_ECCERROR_ResetValue (0x00000000UL) /*!< Reset value of EVENTS_ECCERROR register.                        */
+
+/* EVENTS_ECCERROR @Bit 0 : ECC error detected but not corrected. */
+  #define MRAMC_EVENTS_ECCERROR_EVENTS_ECCERROR_Pos (0UL) /*!< Position of EVENTS_ECCERROR field.                              */
+  #define MRAMC_EVENTS_ECCERROR_EVENTS_ECCERROR_Msk (0x1UL << MRAMC_EVENTS_ECCERROR_EVENTS_ECCERROR_Pos) /*!< Bit mask of
+                                                                            EVENTS_ECCERROR field.*/
+  #define MRAMC_EVENTS_ECCERROR_EVENTS_ECCERROR_Min (0x0UL) /*!< Min enumerator value of EVENTS_ECCERROR field.                */
+  #define MRAMC_EVENTS_ECCERROR_EVENTS_ECCERROR_Max (0x1UL) /*!< Max enumerator value of EVENTS_ECCERROR field.                */
+  #define MRAMC_EVENTS_ECCERROR_EVENTS_ECCERROR_NotGenerated (0x0UL) /*!< Event not generated                                  */
+  #define MRAMC_EVENTS_ECCERROR_EVENTS_ECCERROR_Generated (0x1UL) /*!< Event generated                                         */
+
+
+/* MRAMC_EVENTS_TRIMCONFIGREQ: MRAM trim configuration request. The MRAMC is ready for the MRAM trim configuration. */
+  #define MRAMC_EVENTS_TRIMCONFIGREQ_ResetValue (0x00000000UL) /*!< Reset value of EVENTS_TRIMCONFIGREQ register.              */
+
+/* EVENTS_TRIMCONFIGREQ @Bit 0 : MRAM trim configuration request. The MRAMC is ready for the MRAM trim configuration. */
+  #define MRAMC_EVENTS_TRIMCONFIGREQ_EVENTS_TRIMCONFIGREQ_Pos (0UL) /*!< Position of EVENTS_TRIMCONFIGREQ field.               */
+  #define MRAMC_EVENTS_TRIMCONFIGREQ_EVENTS_TRIMCONFIGREQ_Msk (0x1UL << MRAMC_EVENTS_TRIMCONFIGREQ_EVENTS_TRIMCONFIGREQ_Pos)
+                                                                            /*!< Bit mask of EVENTS_TRIMCONFIGREQ field.*/
+  #define MRAMC_EVENTS_TRIMCONFIGREQ_EVENTS_TRIMCONFIGREQ_Min (0x0UL) /*!< Min enumerator value of EVENTS_TRIMCONFIGREQ field. */
+  #define MRAMC_EVENTS_TRIMCONFIGREQ_EVENTS_TRIMCONFIGREQ_Max (0x1UL) /*!< Max enumerator value of EVENTS_TRIMCONFIGREQ field. */
+  #define MRAMC_EVENTS_TRIMCONFIGREQ_EVENTS_TRIMCONFIGREQ_NotGenerated (0x0UL) /*!< Event not generated                        */
+  #define MRAMC_EVENTS_TRIMCONFIGREQ_EVENTS_TRIMCONFIGREQ_Generated (0x1UL) /*!< Event generated                               */
+
+
+/* MRAMC_INTEN: Enable or disable interrupt */
+  #define MRAMC_INTEN_ResetValue (0x00000000UL)      /*!< Reset value of INTEN register.                                       */
+
+/* READY @Bit 0 : Enable or disable interrupt for event READY */
+  #define MRAMC_INTEN_READY_Pos (0UL)                /*!< Position of READY field.                                             */
+  #define MRAMC_INTEN_READY_Msk (0x1UL << MRAMC_INTEN_READY_Pos) /*!< Bit mask of READY field.                                 */
+  #define MRAMC_INTEN_READY_Min (0x0UL)              /*!< Min enumerator value of READY field.                                 */
+  #define MRAMC_INTEN_READY_Max (0x1UL)              /*!< Max enumerator value of READY field.                                 */
+  #define MRAMC_INTEN_READY_Disabled (0x0UL)         /*!< Disable                                                              */
+  #define MRAMC_INTEN_READY_Enabled (0x1UL)          /*!< Enable                                                               */
+
+/* READYNEXT @Bit 1 : Enable or disable interrupt for event READYNEXT */
+  #define MRAMC_INTEN_READYNEXT_Pos (1UL)            /*!< Position of READYNEXT field.                                         */
+  #define MRAMC_INTEN_READYNEXT_Msk (0x1UL << MRAMC_INTEN_READYNEXT_Pos) /*!< Bit mask of READYNEXT field.                     */
+  #define MRAMC_INTEN_READYNEXT_Min (0x0UL)          /*!< Min enumerator value of READYNEXT field.                             */
+  #define MRAMC_INTEN_READYNEXT_Max (0x1UL)          /*!< Max enumerator value of READYNEXT field.                             */
+  #define MRAMC_INTEN_READYNEXT_Disabled (0x0UL)     /*!< Disable                                                              */
+  #define MRAMC_INTEN_READYNEXT_Enabled (0x1UL)      /*!< Enable                                                               */
+
+/* ECCERROR @Bit 2 : Enable or disable interrupt for event ECCERROR */
+  #define MRAMC_INTEN_ECCERROR_Pos (2UL)             /*!< Position of ECCERROR field.                                          */
+  #define MRAMC_INTEN_ECCERROR_Msk (0x1UL << MRAMC_INTEN_ECCERROR_Pos) /*!< Bit mask of ECCERROR field.                        */
+  #define MRAMC_INTEN_ECCERROR_Min (0x0UL)           /*!< Min enumerator value of ECCERROR field.                              */
+  #define MRAMC_INTEN_ECCERROR_Max (0x1UL)           /*!< Max enumerator value of ECCERROR field.                              */
+  #define MRAMC_INTEN_ECCERROR_Disabled (0x0UL)      /*!< Disable                                                              */
+  #define MRAMC_INTEN_ECCERROR_Enabled (0x1UL)       /*!< Enable                                                               */
+
+/* TRIMCONFIGREQ @Bit 4 : Enable or disable interrupt for event TRIMCONFIGREQ */
+  #define MRAMC_INTEN_TRIMCONFIGREQ_Pos (4UL)        /*!< Position of TRIMCONFIGREQ field.                                     */
+  #define MRAMC_INTEN_TRIMCONFIGREQ_Msk (0x1UL << MRAMC_INTEN_TRIMCONFIGREQ_Pos) /*!< Bit mask of TRIMCONFIGREQ field.         */
+  #define MRAMC_INTEN_TRIMCONFIGREQ_Min (0x0UL)      /*!< Min enumerator value of TRIMCONFIGREQ field.                         */
+  #define MRAMC_INTEN_TRIMCONFIGREQ_Max (0x1UL)      /*!< Max enumerator value of TRIMCONFIGREQ field.                         */
+  #define MRAMC_INTEN_TRIMCONFIGREQ_Disabled (0x0UL) /*!< Disable                                                              */
+  #define MRAMC_INTEN_TRIMCONFIGREQ_Enabled (0x1UL)  /*!< Enable                                                               */
+
+
+/* MRAMC_INTENSET: Enable interrupt */
+  #define MRAMC_INTENSET_ResetValue (0x00000000UL)   /*!< Reset value of INTENSET register.                                    */
+
+/* READY @Bit 0 : Write '1' to enable interrupt for event READY */
+  #define MRAMC_INTENSET_READY_Pos (0UL)             /*!< Position of READY field.                                             */
+  #define MRAMC_INTENSET_READY_Msk (0x1UL << MRAMC_INTENSET_READY_Pos) /*!< Bit mask of READY field.                           */
+  #define MRAMC_INTENSET_READY_Min (0x0UL)           /*!< Min enumerator value of READY field.                                 */
+  #define MRAMC_INTENSET_READY_Max (0x1UL)           /*!< Max enumerator value of READY field.                                 */
+  #define MRAMC_INTENSET_READY_Set (0x1UL)           /*!< Enable                                                               */
+  #define MRAMC_INTENSET_READY_Disabled (0x0UL)      /*!< Read: Disabled                                                       */
+  #define MRAMC_INTENSET_READY_Enabled (0x1UL)       /*!< Read: Enabled                                                        */
+
+/* READYNEXT @Bit 1 : Write '1' to enable interrupt for event READYNEXT */
+  #define MRAMC_INTENSET_READYNEXT_Pos (1UL)         /*!< Position of READYNEXT field.                                         */
+  #define MRAMC_INTENSET_READYNEXT_Msk (0x1UL << MRAMC_INTENSET_READYNEXT_Pos) /*!< Bit mask of READYNEXT field.               */
+  #define MRAMC_INTENSET_READYNEXT_Min (0x0UL)       /*!< Min enumerator value of READYNEXT field.                             */
+  #define MRAMC_INTENSET_READYNEXT_Max (0x1UL)       /*!< Max enumerator value of READYNEXT field.                             */
+  #define MRAMC_INTENSET_READYNEXT_Set (0x1UL)       /*!< Enable                                                               */
+  #define MRAMC_INTENSET_READYNEXT_Disabled (0x0UL)  /*!< Read: Disabled                                                       */
+  #define MRAMC_INTENSET_READYNEXT_Enabled (0x1UL)   /*!< Read: Enabled                                                        */
+
+/* ECCERROR @Bit 2 : Write '1' to enable interrupt for event ECCERROR */
+  #define MRAMC_INTENSET_ECCERROR_Pos (2UL)          /*!< Position of ECCERROR field.                                          */
+  #define MRAMC_INTENSET_ECCERROR_Msk (0x1UL << MRAMC_INTENSET_ECCERROR_Pos) /*!< Bit mask of ECCERROR field.                  */
+  #define MRAMC_INTENSET_ECCERROR_Min (0x0UL)        /*!< Min enumerator value of ECCERROR field.                              */
+  #define MRAMC_INTENSET_ECCERROR_Max (0x1UL)        /*!< Max enumerator value of ECCERROR field.                              */
+  #define MRAMC_INTENSET_ECCERROR_Set (0x1UL)        /*!< Enable                                                               */
+  #define MRAMC_INTENSET_ECCERROR_Disabled (0x0UL)   /*!< Read: Disabled                                                       */
+  #define MRAMC_INTENSET_ECCERROR_Enabled (0x1UL)    /*!< Read: Enabled                                                        */
+
+/* TRIMCONFIGREQ @Bit 4 : Write '1' to enable interrupt for event TRIMCONFIGREQ */
+  #define MRAMC_INTENSET_TRIMCONFIGREQ_Pos (4UL)     /*!< Position of TRIMCONFIGREQ field.                                     */
+  #define MRAMC_INTENSET_TRIMCONFIGREQ_Msk (0x1UL << MRAMC_INTENSET_TRIMCONFIGREQ_Pos) /*!< Bit mask of TRIMCONFIGREQ field.   */
+  #define MRAMC_INTENSET_TRIMCONFIGREQ_Min (0x0UL)   /*!< Min enumerator value of TRIMCONFIGREQ field.                         */
+  #define MRAMC_INTENSET_TRIMCONFIGREQ_Max (0x1UL)   /*!< Max enumerator value of TRIMCONFIGREQ field.                         */
+  #define MRAMC_INTENSET_TRIMCONFIGREQ_Set (0x1UL)   /*!< Enable                                                               */
+  #define MRAMC_INTENSET_TRIMCONFIGREQ_Disabled (0x0UL) /*!< Read: Disabled                                                    */
+  #define MRAMC_INTENSET_TRIMCONFIGREQ_Enabled (0x1UL) /*!< Read: Enabled                                                      */
+
+
+/* MRAMC_INTENCLR: Disable interrupt */
+  #define MRAMC_INTENCLR_ResetValue (0x00000000UL)   /*!< Reset value of INTENCLR register.                                    */
+
+/* READY @Bit 0 : Write '1' to disable interrupt for event READY */
+  #define MRAMC_INTENCLR_READY_Pos (0UL)             /*!< Position of READY field.                                             */
+  #define MRAMC_INTENCLR_READY_Msk (0x1UL << MRAMC_INTENCLR_READY_Pos) /*!< Bit mask of READY field.                           */
+  #define MRAMC_INTENCLR_READY_Min (0x0UL)           /*!< Min enumerator value of READY field.                                 */
+  #define MRAMC_INTENCLR_READY_Max (0x1UL)           /*!< Max enumerator value of READY field.                                 */
+  #define MRAMC_INTENCLR_READY_Clear (0x1UL)         /*!< Disable                                                              */
+  #define MRAMC_INTENCLR_READY_Disabled (0x0UL)      /*!< Read: Disabled                                                       */
+  #define MRAMC_INTENCLR_READY_Enabled (0x1UL)       /*!< Read: Enabled                                                        */
+
+/* READYNEXT @Bit 1 : Write '1' to disable interrupt for event READYNEXT */
+  #define MRAMC_INTENCLR_READYNEXT_Pos (1UL)         /*!< Position of READYNEXT field.                                         */
+  #define MRAMC_INTENCLR_READYNEXT_Msk (0x1UL << MRAMC_INTENCLR_READYNEXT_Pos) /*!< Bit mask of READYNEXT field.               */
+  #define MRAMC_INTENCLR_READYNEXT_Min (0x0UL)       /*!< Min enumerator value of READYNEXT field.                             */
+  #define MRAMC_INTENCLR_READYNEXT_Max (0x1UL)       /*!< Max enumerator value of READYNEXT field.                             */
+  #define MRAMC_INTENCLR_READYNEXT_Clear (0x1UL)     /*!< Disable                                                              */
+  #define MRAMC_INTENCLR_READYNEXT_Disabled (0x0UL)  /*!< Read: Disabled                                                       */
+  #define MRAMC_INTENCLR_READYNEXT_Enabled (0x1UL)   /*!< Read: Enabled                                                        */
+
+/* ECCERROR @Bit 2 : Write '1' to disable interrupt for event ECCERROR */
+  #define MRAMC_INTENCLR_ECCERROR_Pos (2UL)          /*!< Position of ECCERROR field.                                          */
+  #define MRAMC_INTENCLR_ECCERROR_Msk (0x1UL << MRAMC_INTENCLR_ECCERROR_Pos) /*!< Bit mask of ECCERROR field.                  */
+  #define MRAMC_INTENCLR_ECCERROR_Min (0x0UL)        /*!< Min enumerator value of ECCERROR field.                              */
+  #define MRAMC_INTENCLR_ECCERROR_Max (0x1UL)        /*!< Max enumerator value of ECCERROR field.                              */
+  #define MRAMC_INTENCLR_ECCERROR_Clear (0x1UL)      /*!< Disable                                                              */
+  #define MRAMC_INTENCLR_ECCERROR_Disabled (0x0UL)   /*!< Read: Disabled                                                       */
+  #define MRAMC_INTENCLR_ECCERROR_Enabled (0x1UL)    /*!< Read: Enabled                                                        */
+
+/* TRIMCONFIGREQ @Bit 4 : Write '1' to disable interrupt for event TRIMCONFIGREQ */
+  #define MRAMC_INTENCLR_TRIMCONFIGREQ_Pos (4UL)     /*!< Position of TRIMCONFIGREQ field.                                     */
+  #define MRAMC_INTENCLR_TRIMCONFIGREQ_Msk (0x1UL << MRAMC_INTENCLR_TRIMCONFIGREQ_Pos) /*!< Bit mask of TRIMCONFIGREQ field.   */
+  #define MRAMC_INTENCLR_TRIMCONFIGREQ_Min (0x0UL)   /*!< Min enumerator value of TRIMCONFIGREQ field.                         */
+  #define MRAMC_INTENCLR_TRIMCONFIGREQ_Max (0x1UL)   /*!< Max enumerator value of TRIMCONFIGREQ field.                         */
+  #define MRAMC_INTENCLR_TRIMCONFIGREQ_Clear (0x1UL) /*!< Disable                                                              */
+  #define MRAMC_INTENCLR_TRIMCONFIGREQ_Disabled (0x0UL) /*!< Read: Disabled                                                    */
+  #define MRAMC_INTENCLR_TRIMCONFIGREQ_Enabled (0x1UL) /*!< Read: Enabled                                                      */
+
+
+/* MRAMC_INTPEND: Pending interrupts */
+  #define MRAMC_INTPEND_ResetValue (0x00000000UL)    /*!< Reset value of INTPEND register.                                     */
+
+/* READY @Bit 0 : Read pending status of interrupt for event READY */
+  #define MRAMC_INTPEND_READY_Pos (0UL)              /*!< Position of READY field.                                             */
+  #define MRAMC_INTPEND_READY_Msk (0x1UL << MRAMC_INTPEND_READY_Pos) /*!< Bit mask of READY field.                             */
+  #define MRAMC_INTPEND_READY_Min (0x0UL)            /*!< Min enumerator value of READY field.                                 */
+  #define MRAMC_INTPEND_READY_Max (0x1UL)            /*!< Max enumerator value of READY field.                                 */
+  #define MRAMC_INTPEND_READY_NotPending (0x0UL)     /*!< Read: Not pending                                                    */
+  #define MRAMC_INTPEND_READY_Pending (0x1UL)        /*!< Read: Pending                                                        */
+
+/* READYNEXT @Bit 1 : Read pending status of interrupt for event READYNEXT */
+  #define MRAMC_INTPEND_READYNEXT_Pos (1UL)          /*!< Position of READYNEXT field.                                         */
+  #define MRAMC_INTPEND_READYNEXT_Msk (0x1UL << MRAMC_INTPEND_READYNEXT_Pos) /*!< Bit mask of READYNEXT field.                 */
+  #define MRAMC_INTPEND_READYNEXT_Min (0x0UL)        /*!< Min enumerator value of READYNEXT field.                             */
+  #define MRAMC_INTPEND_READYNEXT_Max (0x1UL)        /*!< Max enumerator value of READYNEXT field.                             */
+  #define MRAMC_INTPEND_READYNEXT_NotPending (0x0UL) /*!< Read: Not pending                                                    */
+  #define MRAMC_INTPEND_READYNEXT_Pending (0x1UL)    /*!< Read: Pending                                                        */
+
+/* ECCERROR @Bit 2 : Read pending status of interrupt for event ECCERROR */
+  #define MRAMC_INTPEND_ECCERROR_Pos (2UL)           /*!< Position of ECCERROR field.                                          */
+  #define MRAMC_INTPEND_ECCERROR_Msk (0x1UL << MRAMC_INTPEND_ECCERROR_Pos) /*!< Bit mask of ECCERROR field.                    */
+  #define MRAMC_INTPEND_ECCERROR_Min (0x0UL)         /*!< Min enumerator value of ECCERROR field.                              */
+  #define MRAMC_INTPEND_ECCERROR_Max (0x1UL)         /*!< Max enumerator value of ECCERROR field.                              */
+  #define MRAMC_INTPEND_ECCERROR_NotPending (0x0UL)  /*!< Read: Not pending                                                    */
+  #define MRAMC_INTPEND_ECCERROR_Pending (0x1UL)     /*!< Read: Pending                                                        */
+
+/* TRIMCONFIGREQ @Bit 4 : Read pending status of interrupt for event TRIMCONFIGREQ */
+  #define MRAMC_INTPEND_TRIMCONFIGREQ_Pos (4UL)      /*!< Position of TRIMCONFIGREQ field.                                     */
+  #define MRAMC_INTPEND_TRIMCONFIGREQ_Msk (0x1UL << MRAMC_INTPEND_TRIMCONFIGREQ_Pos) /*!< Bit mask of TRIMCONFIGREQ field.     */
+  #define MRAMC_INTPEND_TRIMCONFIGREQ_Min (0x0UL)    /*!< Min enumerator value of TRIMCONFIGREQ field.                         */
+  #define MRAMC_INTPEND_TRIMCONFIGREQ_Max (0x1UL)    /*!< Max enumerator value of TRIMCONFIGREQ field.                         */
+  #define MRAMC_INTPEND_TRIMCONFIGREQ_NotPending (0x0UL) /*!< Read: Not pending                                                */
+  #define MRAMC_INTPEND_TRIMCONFIGREQ_Pending (0x1UL) /*!< Read: Pending                                                       */
+
+
+/* MRAMC_READY: MRAMC current operation status. */
+  #define MRAMC_READY_ResetValue (0x00000000UL)      /*!< Reset value of READY register.                                       */
+
+/* READY @Bit 0 : MRAMC is ready or busy */
+  #define MRAMC_READY_READY_Pos (0UL)                /*!< Position of READY field.                                             */
+  #define MRAMC_READY_READY_Msk (0x1UL << MRAMC_READY_READY_Pos) /*!< Bit mask of READY field.                                 */
+  #define MRAMC_READY_READY_Min (0x0UL)              /*!< Min enumerator value of READY field.                                 */
+  #define MRAMC_READY_READY_Max (0x1UL)              /*!< Max enumerator value of READY field.                                 */
+  #define MRAMC_READY_READY_Busy (0x0UL)             /*!< MRAMC is busy                                                        */
+  #define MRAMC_READY_READY_Ready (0x1UL)            /*!< Current operation is completed and MRAMC is ready                    */
+
+
+/* MRAMC_READYNEXT: Ready next flag. */
+  #define MRAMC_READYNEXT_ResetValue (0x00000000UL)  /*!< Reset value of READYNEXT register.                                   */
+
+/* READYNEXT @Bit 0 : MRAMC can accept a new write operation */
+  #define MRAMC_READYNEXT_READYNEXT_Pos (0UL)        /*!< Position of READYNEXT field.                                         */
+  #define MRAMC_READYNEXT_READYNEXT_Msk (0x1UL << MRAMC_READYNEXT_READYNEXT_Pos) /*!< Bit mask of READYNEXT field.             */
+  #define MRAMC_READYNEXT_READYNEXT_Min (0x0UL)      /*!< Min enumerator value of READYNEXT field.                             */
+  #define MRAMC_READYNEXT_READYNEXT_Max (0x1UL)      /*!< Max enumerator value of READYNEXT field.                             */
+  #define MRAMC_READYNEXT_READYNEXT_Busy (0x0UL)     /*!< MRAMC cannot accept any write operation now                          */
+  #define MRAMC_READYNEXT_READYNEXT_Ready (0x1UL)    /*!< MRAMC is ready to accept a new write operation                       */
+
+
+/* MRAMC_CONFIG: Configuration register */
+  #define MRAMC_CONFIG_ResetValue (0x00000000UL)     /*!< Reset value of CONFIG register.                                      */
+
+/* WEN @Bits 0..1 : Write enable. */
+  #define MRAMC_CONFIG_WEN_Pos (0UL)                 /*!< Position of WEN field.                                               */
+  #define MRAMC_CONFIG_WEN_Msk (0x3UL << MRAMC_CONFIG_WEN_Pos) /*!< Bit mask of WEN field.                                     */
+  #define MRAMC_CONFIG_WEN_Min (0x0UL)               /*!< Min enumerator value of WEN field.                                   */
+  #define MRAMC_CONFIG_WEN_Max (0x2UL)               /*!< Max enumerator value of WEN field.                                   */
+  #define MRAMC_CONFIG_WEN_DisableWrite (0x0UL)      /*!< Write is disabled                                                    */
+  #define MRAMC_CONFIG_WEN_EnableNormalWrite (0x1UL) /*!< Normal write is enabled                                              */
+  #define MRAMC_CONFIG_WEN_EnableDirectWrite (0x2UL) /*!< Direct write is enabled                                              */
+
+/* EEN @Bits 4..5 : Erase enable. */
+  #define MRAMC_CONFIG_EEN_Pos (4UL)                 /*!< Position of EEN field.                                               */
+  #define MRAMC_CONFIG_EEN_Msk (0x3UL << MRAMC_CONFIG_EEN_Pos) /*!< Bit mask of EEN field.                                     */
+  #define MRAMC_CONFIG_EEN_Min (0x0UL)               /*!< Min enumerator value of EEN field.                                   */
+  #define MRAMC_CONFIG_EEN_Max (0x1UL)               /*!< Max enumerator value of EEN field.                                   */
+  #define MRAMC_CONFIG_EEN_DisableErase (0x0UL)      /*!< Erase is disabled but read is allowed                                */
+  #define MRAMC_CONFIG_EEN_EnablePageErase (0x1UL)   /*!< Erase page and read are allowed                                      */
+
+
+/* MRAMC_AUTOREADMODE: Automatically disables the write and erases on timeout and enters into read mode. */
+  #define MRAMC_AUTOREADMODE_ResetValue (0x00000000UL) /*!< Reset value of AUTOREADMODE register.                              */
+
+/* VALUE @Bits 0..11 : Timeout value to disable write and erase. */
+  #define MRAMC_AUTOREADMODE_VALUE_Pos (0UL)         /*!< Position of VALUE field.                                             */
+  #define MRAMC_AUTOREADMODE_VALUE_Msk (0xFFFUL << MRAMC_AUTOREADMODE_VALUE_Pos) /*!< Bit mask of VALUE field.                 */
+  #define MRAMC_AUTOREADMODE_VALUE_Min (0x000UL)     /*!< Min value of VALUE field.                                            */
+  #define MRAMC_AUTOREADMODE_VALUE_Max (0xFFFUL)     /*!< Max size of VALUE field.                                             */
+
+
+/* MRAMC_WAITSTATES: Waitstates for MRAM read access */
+  #define MRAMC_WAITSTATES_ResetValue (0x00000000UL) /*!< Reset value of WAITSTATES register.                                  */
+
+/* WAITSTATENUM @Bits 0..4 : Register to read the current number of waitstate for the MRAM access and set a new value */
+  #define MRAMC_WAITSTATES_WAITSTATENUM_Pos (0UL)    /*!< Position of WAITSTATENUM field.                                      */
+  #define MRAMC_WAITSTATES_WAITSTATENUM_Msk (0x1FUL << MRAMC_WAITSTATES_WAITSTATENUM_Pos) /*!< Bit mask of WAITSTATENUM field. */
+  #define MRAMC_WAITSTATES_WAITSTATENUM_Min (0x03UL) /*!< Min value of WAITSTATENUM field.                                     */
+  #define MRAMC_WAITSTATES_WAITSTATENUM_Max (0x1FUL) /*!< Max size of WAITSTATENUM field.                                      */
+
+/* KEY @Bits 16..31 : Key to enable the writing to this register. */
+  #define MRAMC_WAITSTATES_KEY_Pos (16UL)            /*!< Position of KEY field.                                               */
+  #define MRAMC_WAITSTATES_KEY_Msk (0xFFFFUL << MRAMC_WAITSTATES_KEY_Pos) /*!< Bit mask of KEY field.                          */
+  #define MRAMC_WAITSTATES_KEY_Min (0x0UL)           /*!< Min enumerator value of KEY field.                                   */
+  #define MRAMC_WAITSTATES_KEY_Max (0xA66DUL)        /*!< Max enumerator value of KEY field.                                   */
+  #define MRAMC_WAITSTATES_KEY_Disable (0x0000UL)    /*!< Disable the writing to this register                                 */
+  #define MRAMC_WAITSTATES_KEY_Enable (0xA66DUL)     /*!< Enable the writing to this register                                  */
+
+
+/* MRAMC_READYNEXTTIMEOUT: Preload timeout value for waiting for a next write */
+  #define MRAMC_READYNEXTTIMEOUT_ResetValue (0x00000000UL) /*!< Reset value of READYNEXTTIMEOUT register.                      */
+
+/* VALUE @Bits 0..11 : Preload value */
+  #define MRAMC_READYNEXTTIMEOUT_VALUE_Pos (0UL)     /*!< Position of VALUE field.                                             */
+  #define MRAMC_READYNEXTTIMEOUT_VALUE_Msk (0xFFFUL << MRAMC_READYNEXTTIMEOUT_VALUE_Pos) /*!< Bit mask of VALUE field.         */
+  #define MRAMC_READYNEXTTIMEOUT_VALUE_Min (0x000UL) /*!< Min value of VALUE field.                                            */
+  #define MRAMC_READYNEXTTIMEOUT_VALUE_Max (0xFFFUL) /*!< Max size of VALUE field.                                             */
+
+
+#endif                                               /*!< !defined(__ASSEMBLER__) && !defined(__ASSEMBLY__)                    */
+
+/* =========================================================================================================================== */
 /* ================                                           MUTEX                                           ================ */
 /* =========================================================================================================================== */
 
@@ -51438,6 +52108,180 @@ typedef struct {
   #define NFCT_PADCONFIG_ENABLE_Max (0x1UL)          /*!< Max enumerator value of ENABLE field.                                */
   #define NFCT_PADCONFIG_ENABLE_Disabled (0x0UL)     /*!< NFC pads are used as GPIO pins                                       */
   #define NFCT_PADCONFIG_ENABLE_Enabled (0x1UL)      /*!< The NFC pads are configured as NFC antenna pins                      */
+
+
+#endif                                               /*!< !defined(__ASSEMBLER__) && !defined(__ASSEMBLY__)                    */
+
+/* =========================================================================================================================== */
+/* ================                                           OTPC                                           ================ */
+/* =========================================================================================================================== */
+
+#if !defined(__ASSEMBLER__) && !defined(__ASSEMBLY__) /*!< Ignore C structs for assembly code.                                 */
+/* ======================================================= Struct OTPC ======================================================= */
+/**
+  * @brief OTP controller
+  */
+  typedef struct {                                   /*!< OTPC Structure                                                       */
+    __IM uint32_t RESERVED[64];
+    __IOM uint32_t EVENTS_READY;                     /*!< (@ 0x00000100) Current OTPC operation is completed.                  */
+    __IOM uint32_t EVENTS_READYNEXT;                 /*!< (@ 0x00000104) Ready to accept a new write operation.                */
+    __IM uint32_t RESERVED1[126];
+    __IOM uint32_t INTEN;                            /*!< (@ 0x00000300) Enable or disable interrupt                           */
+    __IOM uint32_t INTENSET;                         /*!< (@ 0x00000304) Enable interrupt                                      */
+    __IOM uint32_t INTENCLR;                         /*!< (@ 0x00000308) Disable interrupt                                     */
+    __IM uint32_t INTPEND;                           /*!< (@ 0x0000030C) Pending interrupts                                    */
+    __IM uint32_t RESERVED2[60];
+    __IM uint32_t READY;                             /*!< (@ 0x00000400) OTPC status.                                          */
+    __IM uint32_t READYNEXT;                         /*!< (@ 0x00000404) Ready next flag.                                      */
+    __IM uint32_t RESERVED3[62];
+    __IOM uint32_t CONFIG;                           /*!< (@ 0x00000500) Configuration register.                               */
+  } NRF_OTPC_Type;                                   /*!< Size = 1284 (0x504)                                                  */
+
+/* OTPC_EVENTS_READY: Current OTPC operation is completed. */
+  #define OTPC_EVENTS_READY_ResetValue (0x00000000UL) /*!< Reset value of EVENTS_READY register.                               */
+
+/* EVENTS_READY @Bit 0 : Current OTPC operation is completed. */
+  #define OTPC_EVENTS_READY_EVENTS_READY_Pos (0UL)   /*!< Position of EVENTS_READY field.                                      */
+  #define OTPC_EVENTS_READY_EVENTS_READY_Msk (0x1UL << OTPC_EVENTS_READY_EVENTS_READY_Pos) /*!< Bit mask of EVENTS_READY field.*/
+  #define OTPC_EVENTS_READY_EVENTS_READY_Min (0x0UL) /*!< Min enumerator value of EVENTS_READY field.                          */
+  #define OTPC_EVENTS_READY_EVENTS_READY_Max (0x1UL) /*!< Max enumerator value of EVENTS_READY field.                          */
+  #define OTPC_EVENTS_READY_EVENTS_READY_NotGenerated (0x0UL) /*!< Event not generated                                         */
+  #define OTPC_EVENTS_READY_EVENTS_READY_Generated (0x1UL) /*!< Event generated                                                */
+
+
+/* OTPC_EVENTS_READYNEXT: Ready to accept a new write operation. */
+  #define OTPC_EVENTS_READYNEXT_ResetValue (0x00000000UL) /*!< Reset value of EVENTS_READYNEXT register.                       */
+
+/* EVENTS_READYNEXT @Bit 0 : Ready to accept a new write operation. */
+  #define OTPC_EVENTS_READYNEXT_EVENTS_READYNEXT_Pos (0UL) /*!< Position of EVENTS_READYNEXT field.                            */
+  #define OTPC_EVENTS_READYNEXT_EVENTS_READYNEXT_Msk (0x1UL << OTPC_EVENTS_READYNEXT_EVENTS_READYNEXT_Pos) /*!< Bit mask of
+                                                                            EVENTS_READYNEXT field.*/
+  #define OTPC_EVENTS_READYNEXT_EVENTS_READYNEXT_Min (0x0UL) /*!< Min enumerator value of EVENTS_READYNEXT field.              */
+  #define OTPC_EVENTS_READYNEXT_EVENTS_READYNEXT_Max (0x1UL) /*!< Max enumerator value of EVENTS_READYNEXT field.              */
+  #define OTPC_EVENTS_READYNEXT_EVENTS_READYNEXT_NotGenerated (0x0UL) /*!< Event not generated                                 */
+  #define OTPC_EVENTS_READYNEXT_EVENTS_READYNEXT_Generated (0x1UL) /*!< Event generated                                        */
+
+
+/* OTPC_INTEN: Enable or disable interrupt */
+  #define OTPC_INTEN_ResetValue (0x00000000UL)       /*!< Reset value of INTEN register.                                       */
+
+/* READY @Bit 0 : Enable or disable interrupt for event READY */
+  #define OTPC_INTEN_READY_Pos (0UL)                 /*!< Position of READY field.                                             */
+  #define OTPC_INTEN_READY_Msk (0x1UL << OTPC_INTEN_READY_Pos) /*!< Bit mask of READY field.                                   */
+  #define OTPC_INTEN_READY_Min (0x0UL)               /*!< Min enumerator value of READY field.                                 */
+  #define OTPC_INTEN_READY_Max (0x1UL)               /*!< Max enumerator value of READY field.                                 */
+  #define OTPC_INTEN_READY_Disabled (0x0UL)          /*!< Disable                                                              */
+  #define OTPC_INTEN_READY_Enabled (0x1UL)           /*!< Enable                                                               */
+
+/* READYNEXT @Bit 1 : Enable or disable interrupt for event READYNEXT */
+  #define OTPC_INTEN_READYNEXT_Pos (1UL)             /*!< Position of READYNEXT field.                                         */
+  #define OTPC_INTEN_READYNEXT_Msk (0x1UL << OTPC_INTEN_READYNEXT_Pos) /*!< Bit mask of READYNEXT field.                       */
+  #define OTPC_INTEN_READYNEXT_Min (0x0UL)           /*!< Min enumerator value of READYNEXT field.                             */
+  #define OTPC_INTEN_READYNEXT_Max (0x1UL)           /*!< Max enumerator value of READYNEXT field.                             */
+  #define OTPC_INTEN_READYNEXT_Disabled (0x0UL)      /*!< Disable                                                              */
+  #define OTPC_INTEN_READYNEXT_Enabled (0x1UL)       /*!< Enable                                                               */
+
+
+/* OTPC_INTENSET: Enable interrupt */
+  #define OTPC_INTENSET_ResetValue (0x00000000UL)    /*!< Reset value of INTENSET register.                                    */
+
+/* READY @Bit 0 : Write '1' to enable interrupt for event READY */
+  #define OTPC_INTENSET_READY_Pos (0UL)              /*!< Position of READY field.                                             */
+  #define OTPC_INTENSET_READY_Msk (0x1UL << OTPC_INTENSET_READY_Pos) /*!< Bit mask of READY field.                             */
+  #define OTPC_INTENSET_READY_Min (0x0UL)            /*!< Min enumerator value of READY field.                                 */
+  #define OTPC_INTENSET_READY_Max (0x1UL)            /*!< Max enumerator value of READY field.                                 */
+  #define OTPC_INTENSET_READY_Set (0x1UL)            /*!< Enable                                                               */
+  #define OTPC_INTENSET_READY_Disabled (0x0UL)       /*!< Read: Disabled                                                       */
+  #define OTPC_INTENSET_READY_Enabled (0x1UL)        /*!< Read: Enabled                                                        */
+
+/* READYNEXT @Bit 1 : Write '1' to enable interrupt for event READYNEXT */
+  #define OTPC_INTENSET_READYNEXT_Pos (1UL)          /*!< Position of READYNEXT field.                                         */
+  #define OTPC_INTENSET_READYNEXT_Msk (0x1UL << OTPC_INTENSET_READYNEXT_Pos) /*!< Bit mask of READYNEXT field.                 */
+  #define OTPC_INTENSET_READYNEXT_Min (0x0UL)        /*!< Min enumerator value of READYNEXT field.                             */
+  #define OTPC_INTENSET_READYNEXT_Max (0x1UL)        /*!< Max enumerator value of READYNEXT field.                             */
+  #define OTPC_INTENSET_READYNEXT_Set (0x1UL)        /*!< Enable                                                               */
+  #define OTPC_INTENSET_READYNEXT_Disabled (0x0UL)   /*!< Read: Disabled                                                       */
+  #define OTPC_INTENSET_READYNEXT_Enabled (0x1UL)    /*!< Read: Enabled                                                        */
+
+
+/* OTPC_INTENCLR: Disable interrupt */
+  #define OTPC_INTENCLR_ResetValue (0x00000000UL)    /*!< Reset value of INTENCLR register.                                    */
+
+/* READY @Bit 0 : Write '1' to disable interrupt for event READY */
+  #define OTPC_INTENCLR_READY_Pos (0UL)              /*!< Position of READY field.                                             */
+  #define OTPC_INTENCLR_READY_Msk (0x1UL << OTPC_INTENCLR_READY_Pos) /*!< Bit mask of READY field.                             */
+  #define OTPC_INTENCLR_READY_Min (0x0UL)            /*!< Min enumerator value of READY field.                                 */
+  #define OTPC_INTENCLR_READY_Max (0x1UL)            /*!< Max enumerator value of READY field.                                 */
+  #define OTPC_INTENCLR_READY_Clear (0x1UL)          /*!< Disable                                                              */
+  #define OTPC_INTENCLR_READY_Disabled (0x0UL)       /*!< Read: Disabled                                                       */
+  #define OTPC_INTENCLR_READY_Enabled (0x1UL)        /*!< Read: Enabled                                                        */
+
+/* READYNEXT @Bit 1 : Write '1' to disable interrupt for event READYNEXT */
+  #define OTPC_INTENCLR_READYNEXT_Pos (1UL)          /*!< Position of READYNEXT field.                                         */
+  #define OTPC_INTENCLR_READYNEXT_Msk (0x1UL << OTPC_INTENCLR_READYNEXT_Pos) /*!< Bit mask of READYNEXT field.                 */
+  #define OTPC_INTENCLR_READYNEXT_Min (0x0UL)        /*!< Min enumerator value of READYNEXT field.                             */
+  #define OTPC_INTENCLR_READYNEXT_Max (0x1UL)        /*!< Max enumerator value of READYNEXT field.                             */
+  #define OTPC_INTENCLR_READYNEXT_Clear (0x1UL)      /*!< Disable                                                              */
+  #define OTPC_INTENCLR_READYNEXT_Disabled (0x0UL)   /*!< Read: Disabled                                                       */
+  #define OTPC_INTENCLR_READYNEXT_Enabled (0x1UL)    /*!< Read: Enabled                                                        */
+
+
+/* OTPC_INTPEND: Pending interrupts */
+  #define OTPC_INTPEND_ResetValue (0x00000000UL)     /*!< Reset value of INTPEND register.                                     */
+
+/* READY @Bit 0 : Read pending status of interrupt for event READY */
+  #define OTPC_INTPEND_READY_Pos (0UL)               /*!< Position of READY field.                                             */
+  #define OTPC_INTPEND_READY_Msk (0x1UL << OTPC_INTPEND_READY_Pos) /*!< Bit mask of READY field.                               */
+  #define OTPC_INTPEND_READY_Min (0x0UL)             /*!< Min enumerator value of READY field.                                 */
+  #define OTPC_INTPEND_READY_Max (0x1UL)             /*!< Max enumerator value of READY field.                                 */
+  #define OTPC_INTPEND_READY_NotPending (0x0UL)      /*!< Read: Not pending                                                    */
+  #define OTPC_INTPEND_READY_Pending (0x1UL)         /*!< Read: Pending                                                        */
+
+/* READYNEXT @Bit 1 : Read pending status of interrupt for event READYNEXT */
+  #define OTPC_INTPEND_READYNEXT_Pos (1UL)           /*!< Position of READYNEXT field.                                         */
+  #define OTPC_INTPEND_READYNEXT_Msk (0x1UL << OTPC_INTPEND_READYNEXT_Pos) /*!< Bit mask of READYNEXT field.                   */
+  #define OTPC_INTPEND_READYNEXT_Min (0x0UL)         /*!< Min enumerator value of READYNEXT field.                             */
+  #define OTPC_INTPEND_READYNEXT_Max (0x1UL)         /*!< Max enumerator value of READYNEXT field.                             */
+  #define OTPC_INTPEND_READYNEXT_NotPending (0x0UL)  /*!< Read: Not pending                                                    */
+  #define OTPC_INTPEND_READYNEXT_Pending (0x1UL)     /*!< Read: Pending                                                        */
+
+
+/* OTPC_READY: OTPC status. */
+  #define OTPC_READY_ResetValue (0x00000001UL)       /*!< Reset value of READY register.                                       */
+
+/* READY @Bit 0 : The OTPC is ready or busy */
+  #define OTPC_READY_READY_Pos (0UL)                 /*!< Position of READY field.                                             */
+  #define OTPC_READY_READY_Msk (0x1UL << OTPC_READY_READY_Pos) /*!< Bit mask of READY field.                                   */
+  #define OTPC_READY_READY_Min (0x0UL)               /*!< Min enumerator value of READY field.                                 */
+  #define OTPC_READY_READY_Max (0x1UL)               /*!< Max enumerator value of READY field.                                 */
+  #define OTPC_READY_READY_Busy (0x0UL)              /*!< OTPC is busy.                                                        */
+  #define OTPC_READY_READY_Ready (0x1UL)             /*!< Current operation is completed and OTPC is ready.                    */
+
+
+/* OTPC_READYNEXT: Ready next flag. */
+  #define OTPC_READYNEXT_ResetValue (0x00000001UL)   /*!< Reset value of READYNEXT register.                                   */
+
+/* READYNEXT @Bit 0 : OTPC can accept a new write operation. */
+  #define OTPC_READYNEXT_READYNEXT_Pos (0UL)         /*!< Position of READYNEXT field.                                         */
+  #define OTPC_READYNEXT_READYNEXT_Msk (0x1UL << OTPC_READYNEXT_READYNEXT_Pos) /*!< Bit mask of READYNEXT field.               */
+  #define OTPC_READYNEXT_READYNEXT_Min (0x0UL)       /*!< Min enumerator value of READYNEXT field.                             */
+  #define OTPC_READYNEXT_READYNEXT_Max (0x1UL)       /*!< Max enumerator value of READYNEXT field.                             */
+  #define OTPC_READYNEXT_READYNEXT_Busy (0x0UL)      /*!< OTPC cannot accept any write operation.                              */
+  #define OTPC_READYNEXT_READYNEXT_Ready (0x1UL)     /*!< OTPC is ready to accept a new write operation.                       */
+
+
+/* OTPC_CONFIG: Configuration register. */
+  #define OTPC_CONFIG_ResetValue (0x00000000UL)      /*!< Reset value of CONFIG register.                                      */
+
+/* WEN @Bit 0 : When the write is enabled, the writes to OTP are allowed, otherwise the write is ignored. The OTP read is
+                allowed regardless of WEN setting. */
+
+  #define OTPC_CONFIG_WEN_Pos (0UL)                  /*!< Position of WEN field.                                               */
+  #define OTPC_CONFIG_WEN_Msk (0x1UL << OTPC_CONFIG_WEN_Pos) /*!< Bit mask of WEN field.                                       */
+  #define OTPC_CONFIG_WEN_Min (0x0UL)                /*!< Min enumerator value of WEN field.                                   */
+  #define OTPC_CONFIG_WEN_Max (0x1UL)                /*!< Max enumerator value of WEN field.                                   */
+  #define OTPC_CONFIG_WEN_DisableWrite (0x0UL)       /*!< Write is disabled.                                                   */
+  #define OTPC_CONFIG_WEN_EnableWrite (0x1UL)        /*!< Write is enabled.                                                    */
 
 
 #endif                                               /*!< !defined(__ASSEMBLER__) && !defined(__ASSEMBLY__)                    */
